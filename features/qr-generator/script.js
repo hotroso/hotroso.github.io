@@ -32,7 +32,18 @@
         return map[level] ?? Ecc.MEDIUM;
     }
 
-    function drawQrToCanvas(qr, targetSize, fg, bg, border = 4) {
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+    }
+
+    function drawQrToCanvas(qr, targetSize, fg, bg, logoOpts, border = 4) {
         const totalModules = qr.size + border * 2;
         const scale = Math.max(4, Math.ceil(targetSize / totalModules));
         const px = totalModules * scale;
@@ -54,10 +65,43 @@
                 }
             }
         }
+
+        if (logoOpts && logoOpts.img) {
+            const qrAreaPx = qr.size * scale;
+            const maxBox = Math.round(qrAreaPx * (logoOpts.ratio || 0.2));
+            const img = logoOpts.img;
+            const nw = img.naturalWidth || img.width || maxBox;
+            const nh = img.naturalHeight || img.height || maxBox;
+            const fit = Math.min(maxBox / nw, maxBox / nh);
+            const dw = Math.max(1, Math.round(nw * fit));
+            const dh = Math.max(1, Math.round(nh * fit));
+            const dx = Math.round((px - dw) / 2);
+            const dy = Math.round((px - dh) / 2);
+
+            if (logoOpts.pad) {
+                const padPx = Math.max(4, Math.round(maxBox * 0.14));
+                const bx = dx - padPx;
+                const by = dy - padPx;
+                const bw = dw + padPx * 2;
+                const bh = dh + padPx * 2;
+                ctx.fillStyle = bg;
+                drawRoundedRect(ctx, bx, by, bw, bh, Math.round(Math.min(bw, bh) * 0.18));
+                ctx.fill();
+            }
+
+            ctx.save();
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            drawRoundedRect(ctx, dx, dy, dw, dh, Math.round(Math.min(dw, dh) * 0.12));
+            ctx.clip();
+            ctx.drawImage(img, dx, dy, dw, dh);
+            ctx.restore();
+        }
+
         return canvas;
     }
 
-    function buildQrSvg(qr, fg, bg, border = 4) {
+    function buildQrSvg(qr, fg, bg, logoOpts, border = 4) {
         const size = qr.size + border * 2;
         const parts = [];
         for (let y = 0; y < qr.size; y++) {
@@ -67,10 +111,28 @@
                 }
             }
         }
+        let logoMarkup = '';
+        if (logoOpts && logoOpts.dataUrl && logoOpts.img) {
+            const maxBox = qr.size * (logoOpts.ratio || 0.2);
+            const nw = logoOpts.img.naturalWidth || logoOpts.img.width || 1;
+            const nh = logoOpts.img.naturalHeight || logoOpts.img.height || 1;
+            const fit = Math.min(maxBox / nw, maxBox / nh);
+            const dw = nw * fit;
+            const dh = nh * fit;
+            const dx = (size - dw) / 2;
+            const dy = (size - dh) / 2;
+            if (logoOpts.pad) {
+                const pad = maxBox * 0.14;
+                const rx = Math.min(dw + pad * 2, dh + pad * 2) * 0.18;
+                logoMarkup += `  <rect x="${(dx - pad).toFixed(2)}" y="${(dy - pad).toFixed(2)}" width="${(dw + pad * 2).toFixed(2)}" height="${(dh + pad * 2).toFixed(2)}" rx="${rx.toFixed(2)}" fill="${bg}"/>\n`;
+            }
+            logoMarkup += `  <image x="${dx.toFixed(2)}" y="${dy.toFixed(2)}" width="${dw.toFixed(2)}" height="${dh.toFixed(2)}" href="${esc(logoOpts.dataUrl)}" preserveAspectRatio="xMidYMid meet"/>\n`;
+        }
         return `<?xml version="1.0" encoding="UTF-8"?>\n` +
             `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges">\n` +
             `  <rect width="100%" height="100%" fill="${bg}"/>\n` +
             `  <path d="${parts.join('')}" fill="${fg}"/>\n` +
+            logoMarkup +
             `</svg>\n`;
     }
 
@@ -107,11 +169,31 @@
             const vcOrg = $('#qr-vc-org');
             const vcUrl = $('#qr-vc-url');
 
+            const logoFileInput = $('#qr-logo-file');
+            const logoStatusEl = $('#qr-logo-status');
+            const logoRemoveBtn = $('#qr-logo-remove');
+            const logoControlsEl = $('#qr-logo-controls');
+            const logoSizeInput = $('#qr-logo-size');
+            const logoSizeVal = $('#qr-logo-size-val');
+            const logoPadInput = $('#qr-logo-pad');
+
             let mode = 'text';
             let currentPage = 1;
             let active = true;
             let lastQr = null;
             let lastText = '';
+            let logoImg = null;
+            let logoDataUrl = '';
+
+            const getLogoOpts = () => {
+                if (!logoImg) return null;
+                return {
+                    img: logoImg,
+                    dataUrl: logoDataUrl,
+                    ratio: (parseInt(logoSizeInput?.value || '20', 10) || 20) / 100,
+                    pad: logoPadInput ? logoPadInput.checked : true
+                };
+            };
 
             const setError = (msg) => {
                 errorEl.textContent = msg || '';
@@ -184,7 +266,7 @@
                 const size = parseInt(sizeSelect?.value || '400', 10) || 400;
                 const fg = fgInput?.value || '#000000';
                 const bg = bgInput?.value || '#ffffff';
-                const canvas = drawQrToCanvas(qr, size, fg, bg, 4);
+                const canvas = drawQrToCanvas(qr, size, fg, bg, getLogoOpts(), 4);
 
                 qrBox.innerHTML = '';
                 qrBox.appendChild(canvas);
@@ -197,7 +279,8 @@
                 lastText = text;
                 if (previewMetaEl) {
                     const bytes = estimateBytes(text);
-                    previewMetaEl.textContent = `Version ${qr.version} · ${qr.size}×${qr.size} modules · EC ${level} · ${bytes} bytes`;
+                    const logoTag = logoImg ? ' · Logo' : '';
+                    previewMetaEl.textContent = `Version ${qr.version} · ${qr.size}×${qr.size} modules · EC ${level}${logoTag} · ${bytes} bytes`;
                     previewMetaEl.hidden = false;
                 }
                 return true;
@@ -288,7 +371,7 @@
                 if (!lastQr) return;
                 const fg = fgInput?.value || '#000000';
                 const bg = bgInput?.value || '#ffffff';
-                const svg = buildQrSvg(lastQr, fg, bg, 4);
+                const svg = buildQrSvg(lastQr, fg, bg, getLogoOpts(), 4);
                 const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
@@ -389,6 +472,55 @@
                 el?.addEventListener('change', () => {
                     if (lastQr && lastText) generate({ skipConfirm: true });
                 });
+            });
+
+            logoFileInput?.addEventListener('change', () => {
+                const file = logoFileInput.files && logoFileInput.files[0];
+                if (!file) return;
+                if (!file.type.startsWith('image/')) {
+                    setError('Please choose a valid image file (PNG, JPG, SVG, WebP).');
+                    logoFileInput.value = '';
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const dataUrl = String(reader.result || '');
+                    const img = new Image();
+                    img.onload = () => {
+                        logoImg = img;
+                        logoDataUrl = dataUrl;
+                        logoStatusEl.textContent = file.name;
+                        logoRemoveBtn.hidden = false;
+                        logoControlsEl.hidden = false;
+                        // Tự nâng lên mức H (30% recovery) để QR có logo luôn dễ quét
+                        if (ecSelect && (ecSelect.value === 'L' || ecSelect.value === 'M')) {
+                            ecSelect.value = 'H';
+                        }
+                        if (lastQr && lastText) generate({ skipConfirm: true });
+                    };
+                    img.onerror = () => setError('Could not load the selected logo image.');
+                    img.src = dataUrl;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            logoRemoveBtn?.addEventListener('click', () => {
+                logoImg = null;
+                logoDataUrl = '';
+                logoFileInput.value = '';
+                logoStatusEl.textContent = 'Optional (auto-uses EC Level H)';
+                logoRemoveBtn.hidden = true;
+                logoControlsEl.hidden = true;
+                if (lastQr && lastText) generate({ skipConfirm: true });
+            });
+
+            logoSizeInput?.addEventListener('input', () => {
+                if (logoSizeVal) logoSizeVal.textContent = logoSizeInput.value + '%';
+                if (lastQr && lastText) generate({ skipConfirm: true });
+            });
+
+            logoPadInput?.addEventListener('change', () => {
+                if (lastQr && lastText) generate({ skipConfirm: true });
             });
 
             downloadPngBtn.addEventListener('click', downloadPng);

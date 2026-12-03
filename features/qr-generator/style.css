@@ -131,6 +131,62 @@
     cursor: pointer;
 }
 
+.qr-logo-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.qr-logo-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+}
+
+.qr-logo-upload-btn {
+    cursor: pointer;
+}
+
+.qr-logo-status {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    flex: 1;
+    min-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.qr-logo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.qr-logo-controls[hidden] { display: none; }
+
+.qr-logo-size-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.qr-logo-size-label input[type="range"] {
+    width: 130px;
+    accent-color: var(--primary);
+}
+
 .qr-preview-pane {
     display: flex;
     flex-direction: column;

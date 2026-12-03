@@ -99,6 +99,25 @@
                     </label>
                 </div>
 
+                <div class="qr-logo-row">
+                    <div class="qr-logo-picker">
+                        <label class="btn btn-sm btn-outline qr-logo-upload-btn" for="qr-logo-file">🖼️ Center Logo</label>
+                        <input type="file" id="qr-logo-file" accept="image/*" hidden>
+                        <span class="qr-logo-status" id="qr-logo-status">Optional (auto-uses EC Level H)</span>
+                        <button type="button" class="btn btn-sm btn-ghost" id="qr-logo-remove" hidden>✕ Remove</button>
+                    </div>
+                    <div class="qr-logo-controls" id="qr-logo-controls" hidden>
+                        <label class="qr-logo-size-label">
+                            <span>Logo size: <strong id="qr-logo-size-val">20%</strong></span>
+                            <input type="range" id="qr-logo-size" min="12" max="28" value="20">
+                        </label>
+                        <label class="qr-check-label">
+                            <input type="checkbox" id="qr-logo-pad" checked>
+                            <span>White padding</span>
+                        </label>
+                    </div>
+                </div>
+
                 <div class="tool-actions">
                     <button type="submit" class="btn">Generate QR Code</button>
                     <span class="spacer"></span>
