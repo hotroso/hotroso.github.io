@@ -17,6 +17,31 @@
     const closeSidebar = () => setSidebar(false);
     window.toggleSidebar = () => setSidebar(!document.querySelector('.sidebar')?.classList.contains('active'));
 
+    // ── Thu gọn / mở rộng sidebar trên desktop ───────────────────────────
+    const COLLAPSED_KEY = 'sidebar_collapsed';
+    const setDesktopCollapsed = (collapsed) => {
+        document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+        try { localStorage.setItem(COLLAPSED_KEY, collapsed ? '1' : '0'); } catch { /* ignore */ }
+    };
+    document.getElementById('sidebar-collapse-btn')?.addEventListener('click', () => setDesktopCollapsed(true));
+    document.getElementById('sidebar-expand-btn')?.addEventListener('click', () => setDesktopCollapsed(false));
+
+    // ── Phím tắt Ctrl+K / Cmd+K để tìm nhanh công cụ ─────────────────────
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (window.innerWidth <= 768) {
+                setSidebar(true);
+            } else if (document.documentElement.classList.contains('sidebar-collapsed')) {
+                setDesktopCollapsed(false);
+            }
+            if (searchInput) {
+                searchInput.focus();
+                searchInput.select();
+            }
+        }
+    });
+
     if (sidebarMenu) {
         sidebarMenu.addEventListener('click', (e) => {
             if (e.target.closest('.menu-item')) closeSidebar();

@@ -47,6 +47,7 @@
         "Base64 Encode/Decode – Encode and decode Base64 with full UTF-8 support, including emoji and international text.",
         "URL Encode/Decode – Encode and decode URL components, query strings, and parameters safely.",
         "JWT Decoder & Signer – Decode JSON Web Tokens (header & payload), inspect expiration claims, and verify or sign HS256/HS384/HS512 signatures locally in your browser.",
+        "Hash & HMAC Generator – Compute MD5, SHA-1, SHA-256, SHA-384, SHA-512 digests and HMAC signatures in real time inside your browser.",
         "Escape Java – Escape and unescape Java/JavaScript strings: quotes, newlines, and Unicode characters.",
         "Escape HTML – Convert special characters to HTML entities (< > & \" ') and back.",
         "Escape XML – Escape and unescape special characters used in XML documents.",
@@ -57,8 +58,12 @@
         "JS Beautify – Beautify and re-indent JavaScript code for better readability.",
         "CSS Minify – Minify CSS with CSSO to reduce stylesheet size.",
         "CSS Beautify – Beautify and re-indent CSS for easier reading and editing.",
+        "Diff Checker – Compare two blocks of text, code, or JSON line by line with color-coded additions and removals.",
         "Text Formatter – Capitalize, swap case, extract initials, and word-wrap text by line length.",
-        "Random Generator – Generate secure passwords, UUIDs, and random alphanumeric or hex strings using the browser crypto API."
+        "Random Generator – Generate secure passwords, UUIDs, and random alphanumeric or hex strings using the browser crypto API.",
+        "Timestamp Converter – Convert Unix timestamps (seconds & milliseconds) to ISO 8601, UTC, local time, and Vietnam (UTC+7), and back.",
+        "Regex Tester – Test regular expressions in real time with match highlighting, capture groups, replacement preview, and common presets.",
+        "Cron Explainer – Translate 5-field cron expressions into plain English and preview the next scheduled run times."
       ],
       "author": {
         "@type": "Organization",
@@ -122,6 +127,7 @@
             document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
             var sw = parseInt(localStorage.getItem('sidebar_width'), 10);
             if (sw >= 180 && sw <= 480) document.documentElement.style.setProperty('--sidebar-w', sw + 'px');
+            if (localStorage.getItem('sidebar_collapsed') === '1') document.documentElement.classList.add('sidebar-collapsed');
         } catch (e) { document.documentElement.dataset.theme = 'light'; }
     </script>
 
@@ -136,11 +142,15 @@
         <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <a class="brand" href="/">DevTools</a>
-                <p class="tagline">Free developer utilities</p>
+                <div class="sidebar-brand-wrap">
+                    <a class="brand" href="/">DevTools</a>
+                    <p class="tagline">Free developer utilities</p>
+                </div>
+                <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">«</button>
             </div>
             <div class="sidebar-search">
                 <input type="search" id="sidebar-search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+                <span class="sidebar-search-kbd" aria-hidden="true">Ctrl+K</span>
             </div>
             <nav class="sidebar-menu" id="sidebar-menu" aria-label="Tools">
 
@@ -171,6 +181,10 @@
                         <a class="menu-item" href="/encode/jwt/" data-feature="jwt" data-search="jwt decoder &amp; signer jwt jwt decoder debugger encoder verifier json web token hs256 hs384 hs512 bearer">
                             <span class="menu-icon" aria-hidden="true">🪪</span>
                             <span class="menu-label">JWT Decoder &amp; Signer</span>
+                        </a>
+                        <a class="menu-item" href="/encode/hash/" data-feature="hash" data-search="hash &amp; hmac generator hash md5 sha1 sha256 sha384 sha512 hash hmac checksum digest generator">
+                            <span class="menu-icon" aria-hidden="true">#️⃣</span>
+                            <span class="menu-label">Hash &amp; HMAC Generator</span>
                         </a>
                     </div>
                 </div>
@@ -222,6 +236,10 @@
                             <span class="menu-icon" aria-hidden="true">💅</span>
                             <span class="menu-label">CSS Beautify</span>
                         </a>
+                        <a class="menu-item" href="/format/diff/" data-feature="diff" data-search="diff checker diff diff checker compare text json code side by side patch">
+                            <span class="menu-icon" aria-hidden="true">🔍</span>
+                            <span class="menu-label">Diff Checker</span>
+                        </a>
                     </div>
                 </div>
                 <div class="menu-group" data-group="utility">
@@ -235,6 +253,18 @@
                             <span class="menu-icon" aria-hidden="true">🎲</span>
                             <span class="menu-label">Random Generator</span>
                         </a>
+                        <a class="menu-item" href="/utilities/timestamp/" data-feature="timestamp" data-search="timestamp converter timestamp unix timestamp epoch converter date iso 8601 utc milliseconds">
+                            <span class="menu-icon" aria-hidden="true">⏱️</span>
+                            <span class="menu-label">Timestamp Converter</span>
+                        </a>
+                        <a class="menu-item" href="/utilities/regex/" data-feature="regex" data-search="regex tester regex regex tester regular expression debugger match replace pattern">
+                            <span class="menu-icon" aria-hidden="true">🧪</span>
+                            <span class="menu-label">Regex Tester</span>
+                        </a>
+                        <a class="menu-item" href="/utilities/cron/" data-feature="cron" data-search="cron explainer cron cron expression parser explainer schedule crontab next run">
+                            <span class="menu-icon" aria-hidden="true">🗓️</span>
+                            <span class="menu-label">Cron Explainer</span>
+                        </a>
                     </div>
                 </div>
                 <p class="menu-empty" hidden>No matching tools found</p>
@@ -247,6 +277,7 @@
         <main class="main-content">
             <header class="header">
                 <button class="menu-toggle" id="menu-toggle" type="button" onclick="toggleSidebar()" aria-label="Open tools menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <button class="sidebar-expand-btn" id="sidebar-expand-btn" type="button" aria-label="Expand sidebar" title="Expand sidebar">»</button>
                 <h1 id="page-title">QR Generator</h1>
                 <div class="header-actions">
                     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
@@ -256,35 +287,134 @@
             <div class="content" id="content">
                 <section class="feature-section" id="tool-root" data-tool="qr-generator">
                     <p class="tool-desc">Generate QR codes from text or URLs and download as high-quality PNG images. Free, private, client-side developer utilities.</p>
-<div class="card tool">
-    <form id="qr-generation-form" novalidate>
-        <div class="field">
-            <div class="field-head">
-                <label for="qr-content">QR content</label>
-                <span class="field-meta"><span id="countchars">0</span> chars · <span id="byte-estimate">~0 bytes</span></span>
+<div class="card tool qr-workbench">
+    <div class="qr-layout">
+        <div class="qr-form-pane">
+            <div class="qr-mode-tabs" role="tablist" aria-label="QR content type">
+                <button type="button" class="qr-mode-tab active" data-qr-mode="text" role="tab" aria-selected="true">📝 Text / URL</button>
+                <button type="button" class="qr-mode-tab" data-qr-mode="wifi" role="tab" aria-selected="false">📶 WiFi</button>
+                <button type="button" class="qr-mode-tab" data-qr-mode="vcard" role="tab" aria-selected="false">👤 vCard</button>
             </div>
-            <textarea id="qr-content" rows="6" placeholder="Enter text, a URL, or any data to encode as a QR code…" autocomplete="off"></textarea>
+
+            <form id="qr-generation-form" novalidate>
+                <div class="qr-mode-panel" data-qr-panel="text">
+                    <div class="field">
+                        <div class="field-head">
+                            <label for="qr-content">QR content</label>
+                            <span class="field-meta"><span id="countchars">0</span> chars · <span id="byte-estimate">~0 bytes</span></span>
+                        </div>
+                        <textarea id="qr-content" rows="7" placeholder="Enter text, a URL, Vietnamese text, emoji, or any data to encode as a QR code…" autocomplete="off"></textarea>
+                    </div>
+                </div>
+
+                <div class="qr-mode-panel" data-qr-panel="wifi" hidden>
+                    <div class="qr-mini-grid">
+                        <div class="field">
+                            <label for="qr-wifi-ssid">Network Name (SSID)</label>
+                            <input type="text" id="qr-wifi-ssid" class="qr-text-input" placeholder="MyHomeWiFi" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label for="qr-wifi-pass">Password</label>
+                            <input type="text" id="qr-wifi-pass" class="qr-text-input" placeholder="Enter WiFi password" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label for="qr-wifi-auth">Security</label>
+                            <select id="qr-wifi-auth" class="qr-select">
+                                <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                                <option value="WEP">WEP</option>
+                                <option value="nopass">None (Open)</option>
+                            </select>
+                        </div>
+                        <div class="field qr-check-field">
+                            <label class="qr-check-label">
+                                <input type="checkbox" id="qr-wifi-hidden">
+                                <span>Hidden SSID</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qr-mode-panel" data-qr-panel="vcard" hidden>
+                    <div class="qr-mini-grid">
+                        <div class="field">
+                            <label for="qr-vc-name">Full Name</label>
+                            <input type="text" id="qr-vc-name" class="qr-text-input" placeholder="Nguyen Van A" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label for="qr-vc-phone">Phone</label>
+                            <input type="tel" id="qr-vc-phone" class="qr-text-input" placeholder="+84 912 345 678" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label for="qr-vc-email">Email</label>
+                            <input type="email" id="qr-vc-email" class="qr-text-input" placeholder="contact@example.com" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label for="qr-vc-org">Organization</label>
+                            <input type="text" id="qr-vc-org" class="qr-text-input" placeholder="Company / Team" autocomplete="off">
+                        </div>
+                        <div class="field qr-span-2">
+                            <label for="qr-vc-url">Website</label>
+                            <input type="url" id="qr-vc-url" class="qr-text-input" placeholder="https://hotroso.github.io" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qr-options-row">
+                    <label class="qr-opt">
+                        <span>Error correction</span>
+                        <select id="qr-ec-level" class="qr-select">
+                            <option value="L">L – Low (~7%)</option>
+                            <option value="M" selected>M – Medium (~15%)</option>
+                            <option value="Q">Q – Quartile (~25%)</option>
+                            <option value="H">H – High (~30%)</option>
+                        </select>
+                    </label>
+                    <label class="qr-opt">
+                        <span>Size</span>
+                        <select id="qr-size" class="qr-select">
+                            <option value="256">256 × 256</option>
+                            <option value="400" selected>400 × 400</option>
+                            <option value="600">600 × 600</option>
+                            <option value="1000">1000 × 1000</option>
+                        </select>
+                    </label>
+                    <label class="qr-opt qr-opt-color">
+                        <span>QR Color</span>
+                        <input type="color" id="qr-fg-color" value="#000000" aria-label="QR foreground color">
+                    </label>
+                    <label class="qr-opt qr-opt-color">
+                        <span>Background</span>
+                        <input type="color" id="qr-bg-color" value="#ffffff" aria-label="QR background color">
+                    </label>
+                </div>
+
+                <div class="tool-actions">
+                    <button type="submit" class="btn">Generate QR Code</button>
+                    <span class="spacer"></span>
+                    <button type="button" class="btn btn-ghost" id="qr-example">Try example</button>
+                    <button type="button" class="btn btn-ghost" id="qr-clear">Clear</button>
+                </div>
+                <p class="tool-error" id="qr-error" role="alert" hidden></p>
+            </form>
+            <p class="tool-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to generate quickly. Full UTF-8 (Vietnamese &amp; emoji) supported up to 2,953 bytes.</p>
         </div>
-        <div class="field field-inline">
-            <label for="qr-ec-level">Error correction</label>
-            <select id="qr-ec-level" title="Higher levels make denser codes with lower capacity, but they remain readable when damaged">
-                <option value="L">L – Low (~7%, highest capacity)</option>
-                <option value="M" selected>M – Medium (~15%, recommended)</option>
-                <option value="Q">Q – Quartile (~25%)</option>
-                <option value="H">H – High (~30%, lowest capacity)</option>
-            </select>
+
+        <div class="qr-preview-pane">
+            <div class="qr-preview-box" id="qr-preview-box">
+                <div id="qr-placeholder" class="qr-placeholder">
+                    <span class="qr-placeholder-icon" aria-hidden="true">📱</span>
+                    <p>Your QR code will appear here</p>
+                    <small>Enter content on the left and click <strong>Generate QR Code</strong></small>
+                </div>
+                <div id="qr-code" aria-live="polite" hidden></div>
+            </div>
+            <div class="qr-preview-meta" id="qr-preview-meta" hidden></div>
+            <div class="qr-download-actions" id="qr-download-actions" hidden>
+                <button type="button" class="btn" id="qr-download">⬇️ Download PNG</button>
+                <button type="button" class="btn btn-outline" id="qr-download-svg">⬇️ Download SVG</button>
+            </div>
         </div>
-        <div class="tool-actions">
-            <button type="submit" class="btn">Generate QR Code</button>
-            <button type="button" class="btn btn-outline" id="qr-download" hidden>⬇️ Download PNG</button>
-            <span class="spacer"></span>
-            <button type="button" class="btn btn-ghost" id="qr-example">Try example</button>
-            <button type="button" class="btn btn-ghost" id="qr-clear">Clear</button>
-        </div>
-        <p class="tool-error" id="qr-error" role="alert" hidden></p>
-    </form>
-    <div id="qr-code" aria-live="polite" hidden></div>
-    <p class="tool-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to generate quickly. Keep content under ~800–1,000 characters (depending on error level) for easy scanning. Level M is best for most cases.</p>
+    </div>
 </div>
 
 <div id="qr-scan-list" class="card" hidden>

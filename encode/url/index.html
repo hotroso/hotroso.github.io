@@ -86,6 +86,7 @@
             document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
             var sw = parseInt(localStorage.getItem('sidebar_width'), 10);
             if (sw >= 180 && sw <= 480) document.documentElement.style.setProperty('--sidebar-w', sw + 'px');
+            if (localStorage.getItem('sidebar_collapsed') === '1') document.documentElement.classList.add('sidebar-collapsed');
         } catch (e) { document.documentElement.dataset.theme = 'light'; }
     </script>
 
@@ -99,11 +100,15 @@
         <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <a class="brand" href="/">DevTools</a>
-                <p class="tagline">Free developer utilities</p>
+                <div class="sidebar-brand-wrap">
+                    <a class="brand" href="/">DevTools</a>
+                    <p class="tagline">Free developer utilities</p>
+                </div>
+                <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">«</button>
             </div>
             <div class="sidebar-search">
                 <input type="search" id="sidebar-search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+                <span class="sidebar-search-kbd" aria-hidden="true">Ctrl+K</span>
             </div>
             <nav class="sidebar-menu" id="sidebar-menu" aria-label="Tools">
 
@@ -134,6 +139,10 @@
                         <a class="menu-item" href="/encode/jwt/" data-feature="jwt" data-search="jwt decoder &amp; signer jwt jwt decoder debugger encoder verifier json web token hs256 hs384 hs512 bearer">
                             <span class="menu-icon" aria-hidden="true">🪪</span>
                             <span class="menu-label">JWT Decoder &amp; Signer</span>
+                        </a>
+                        <a class="menu-item" href="/encode/hash/" data-feature="hash" data-search="hash &amp; hmac generator hash md5 sha1 sha256 sha384 sha512 hash hmac checksum digest generator">
+                            <span class="menu-icon" aria-hidden="true">#️⃣</span>
+                            <span class="menu-label">Hash &amp; HMAC Generator</span>
                         </a>
                     </div>
                 </div>
@@ -185,6 +194,10 @@
                             <span class="menu-icon" aria-hidden="true">💅</span>
                             <span class="menu-label">CSS Beautify</span>
                         </a>
+                        <a class="menu-item" href="/format/diff/" data-feature="diff" data-search="diff checker diff diff checker compare text json code side by side patch">
+                            <span class="menu-icon" aria-hidden="true">🔍</span>
+                            <span class="menu-label">Diff Checker</span>
+                        </a>
                     </div>
                 </div>
                 <div class="menu-group" data-group="utility">
@@ -198,6 +211,18 @@
                             <span class="menu-icon" aria-hidden="true">🎲</span>
                             <span class="menu-label">Random Generator</span>
                         </a>
+                        <a class="menu-item" href="/utilities/timestamp/" data-feature="timestamp" data-search="timestamp converter timestamp unix timestamp epoch converter date iso 8601 utc milliseconds">
+                            <span class="menu-icon" aria-hidden="true">⏱️</span>
+                            <span class="menu-label">Timestamp Converter</span>
+                        </a>
+                        <a class="menu-item" href="/utilities/regex/" data-feature="regex" data-search="regex tester regex regex tester regular expression debugger match replace pattern">
+                            <span class="menu-icon" aria-hidden="true">🧪</span>
+                            <span class="menu-label">Regex Tester</span>
+                        </a>
+                        <a class="menu-item" href="/utilities/cron/" data-feature="cron" data-search="cron explainer cron cron expression parser explainer schedule crontab next run">
+                            <span class="menu-icon" aria-hidden="true">🗓️</span>
+                            <span class="menu-label">Cron Explainer</span>
+                        </a>
                     </div>
                 </div>
                 <p class="menu-empty" hidden>No matching tools found</p>
@@ -210,6 +235,7 @@
         <main class="main-content">
             <header class="header">
                 <button class="menu-toggle" id="menu-toggle" type="button" onclick="toggleSidebar()" aria-label="Open tools menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <button class="sidebar-expand-btn" id="sidebar-expand-btn" type="button" aria-label="Expand sidebar" title="Expand sidebar">»</button>
                 <h1 id="page-title">URL Encode/Decode</h1>
                 <div class="header-actions">
                     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
@@ -227,17 +253,10 @@
                     </nav>
                     <p class="tool-desc">Encode and decode URL components, query strings, and parameters safely.</p>
 <div class="card tool">
-    <div class="field">
-        <div class="field-head">
-            <label for="url-input">Input</label>
-            <span class="field-meta" data-count="input"></span>
-        </div>
-        <textarea id="url-input" data-role="input" rows="8" spellcheck="false" placeholder="Enter text or parameters to encode, or a percent-encoded string (%20…) to decode…"></textarea>
-    </div>
-
     <div class="tool-actions">
         <button type="button" class="btn" data-action="encode">Encode</button>
         <button type="button" class="btn btn-outline" data-action="decode">Decode</button>
+        <button type="button" class="btn btn-outline" data-action="swap" title="Move result back to input">⇅ Swap</button>
         <span class="spacer"></span>
         <button type="button" class="btn btn-ghost" data-action="example">Try example</button>
         <button type="button" class="btn btn-ghost" data-action="clear">Clear</button>
@@ -245,13 +264,29 @@
 
     <p class="tool-error" data-role="error" role="alert" hidden></p>
 
-    <div class="field">
-        <div class="field-head">
-            <label for="url-output">Result</label>
-            <span class="field-meta" data-count="output"></span>
-            <button type="button" class="btn btn-sm btn-outline" data-action="copy">📋 Copy</button>
+    <div class="tool-split">
+        <div class="field">
+            <div class="field-head">
+                <label for="url-input">Input</label>
+                <span class="field-meta" data-count="input"></span>
+                <span class="field-head-actions">
+                    <button type="button" class="btn btn-sm btn-outline" data-action="paste">📋 Paste</button>
+                </span>
+            </div>
+            <textarea id="url-input" data-role="input" rows="12" spellcheck="false" placeholder="Enter text or parameters to encode, or a percent-encoded string (%20…) to decode…"></textarea>
         </div>
-        <textarea id="url-output" data-role="output" rows="8" readonly spellcheck="false"></textarea>
+
+        <div class="field">
+            <div class="field-head">
+                <label for="url-output">Result</label>
+                <span class="field-meta" data-count="output"></span>
+                <span class="field-head-actions">
+                    <button type="button" class="btn btn-sm btn-outline" data-action="copy">📋 Copy</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-action="download" data-download="url-encoded.txt">⬇️</button>
+                </span>
+            </div>
+            <textarea id="url-output" data-role="output" rows="12" readonly spellcheck="false"></textarea>
+        </div>
     </div>
 
     <p class="tool-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to encode quickly. Encoding uses <code>encodeURIComponent</code>, suitable for query parameter values.</p>
@@ -260,6 +295,7 @@
                         <span>More in <a href="/encode/">Encoding</a>:</span>
                         <a class="related-pill" href="/encode/base64/"><span aria-hidden="true">🔐</span> Base64 Encode/Decode</a>
                         <a class="related-pill" href="/encode/jwt/"><span aria-hidden="true">🪪</span> JWT Decoder &amp; Signer</a>
+                        <a class="related-pill" href="/encode/hash/"><span aria-hidden="true">#️⃣</span> Hash &amp; HMAC Generator</a>
                     </nav>
                 </section>
             </div>

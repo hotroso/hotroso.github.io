@@ -82,6 +82,7 @@
             document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
             var sw = parseInt(localStorage.getItem('sidebar_width'), 10);
             if (sw >= 180 && sw <= 480) document.documentElement.style.setProperty('--sidebar-w', sw + 'px');
+            if (localStorage.getItem('sidebar_collapsed') === '1') document.documentElement.classList.add('sidebar-collapsed');
         } catch (e) { document.documentElement.dataset.theme = 'light'; }
     </script>
 
@@ -95,11 +96,15 @@
         <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <a class="brand" href="/">DevTools</a>
-                <p class="tagline">Free developer utilities</p>
+                <div class="sidebar-brand-wrap">
+                    <a class="brand" href="/">DevTools</a>
+                    <p class="tagline">Free developer utilities</p>
+                </div>
+                <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">«</button>
             </div>
             <div class="sidebar-search">
                 <input type="search" id="sidebar-search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+                <span class="sidebar-search-kbd" aria-hidden="true">Ctrl+K</span>
             </div>
             <nav class="sidebar-menu" id="sidebar-menu" aria-label="Tools">
 
@@ -130,6 +135,10 @@
                         <a class="menu-item" href="/encode/jwt/" data-feature="jwt" data-search="jwt decoder &amp; signer jwt jwt decoder debugger encoder verifier json web token hs256 hs384 hs512 bearer">
                             <span class="menu-icon" aria-hidden="true">🪪</span>
                             <span class="menu-label">JWT Decoder &amp; Signer</span>
+                        </a>
+                        <a class="menu-item" href="/encode/hash/" data-feature="hash" data-search="hash &amp; hmac generator hash md5 sha1 sha256 sha384 sha512 hash hmac checksum digest generator">
+                            <span class="menu-icon" aria-hidden="true">#️⃣</span>
+                            <span class="menu-label">Hash &amp; HMAC Generator</span>
                         </a>
                     </div>
                 </div>
@@ -181,6 +190,10 @@
                             <span class="menu-icon" aria-hidden="true">💅</span>
                             <span class="menu-label">CSS Beautify</span>
                         </a>
+                        <a class="menu-item" href="/format/diff/" data-feature="diff" data-search="diff checker diff diff checker compare text json code side by side patch">
+                            <span class="menu-icon" aria-hidden="true">🔍</span>
+                            <span class="menu-label">Diff Checker</span>
+                        </a>
                     </div>
                 </div>
                 <div class="menu-group" data-group="utility">
@@ -194,6 +207,18 @@
                             <span class="menu-icon" aria-hidden="true">🎲</span>
                             <span class="menu-label">Random Generator</span>
                         </a>
+                        <a class="menu-item" href="/utilities/timestamp/" data-feature="timestamp" data-search="timestamp converter timestamp unix timestamp epoch converter date iso 8601 utc milliseconds">
+                            <span class="menu-icon" aria-hidden="true">⏱️</span>
+                            <span class="menu-label">Timestamp Converter</span>
+                        </a>
+                        <a class="menu-item" href="/utilities/regex/" data-feature="regex" data-search="regex tester regex regex tester regular expression debugger match replace pattern">
+                            <span class="menu-icon" aria-hidden="true">🧪</span>
+                            <span class="menu-label">Regex Tester</span>
+                        </a>
+                        <a class="menu-item" href="/utilities/cron/" data-feature="cron" data-search="cron explainer cron cron expression parser explainer schedule crontab next run">
+                            <span class="menu-icon" aria-hidden="true">🗓️</span>
+                            <span class="menu-label">Cron Explainer</span>
+                        </a>
                     </div>
                 </div>
                 <p class="menu-empty" hidden>No matching tools found</p>
@@ -206,6 +231,7 @@
         <main class="main-content">
             <header class="header">
                 <button class="menu-toggle" id="menu-toggle" type="button" onclick="toggleSidebar()" aria-label="Open tools menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <button class="sidebar-expand-btn" id="sidebar-expand-btn" type="button" aria-label="Expand sidebar" title="Expand sidebar">»</button>
                 <h1 id="page-title">QR Code</h1>
                 <div class="header-actions">
                     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>

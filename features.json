@@ -11,8 +11,8 @@
       "id": "encode",
       "name": "Encoding",
       "path": "/encode/",
-      "title": "Free Online Encoding Tools – Base64, URL & JWT Decoder",
-      "desc": "Encode, decode, and inspect Base64 (UTF-8 safe), URL percent-encoding, and JSON Web Tokens (JWT) directly in your browser."
+      "title": "Free Online Encoding & Crypto Tools – Base64, URL, JWT & Hash",
+      "desc": "Encode, decode, inspect, and hash with Base64, URL percent-encoding, JWT Decoder/Signer, and MD5/SHA/HMAC right in your browser."
     },
     {
       "id": "escape",
@@ -25,15 +25,15 @@
       "id": "format",
       "name": "Format & Minify",
       "path": "/format/",
-      "title": "Free Online Format & Minify Tools – JSON, JavaScript & CSS",
-      "desc": "Format, validate, beautify, and minify JSON, JavaScript (Terser), and CSS (CSSO) right in your browser."
+      "title": "Free Online Format, Minify & Diff Tools – JSON, JS, CSS & Diff",
+      "desc": "Format, validate, beautify, minify, and diff JSON, JavaScript, CSS, and text directly in your browser."
     },
     {
       "id": "utility",
       "name": "Utilities",
       "path": "/utilities/",
-      "title": "Free Online Developer Utilities – Text Formatter & Random Generator",
-      "desc": "Case conversion, word wrap, initials, secure password generator, UUID v4, hex, and random strings."
+      "title": "Free Online Developer Utilities – Text, Random, Timestamp, Regex & Cron",
+      "desc": "Text case tools, secure password & UUID generator, Unix timestamp converter, live regex tester, and cron expression explainer."
     }
   ],
   "features": [
@@ -101,6 +101,19 @@
       "html": "features/jwt/index.html",
       "css": "features/jwt/style.css",
       "js": "features/jwt/script.js"
+    },
+    {
+      "id": "hash",
+      "group": "encode",
+      "path": "/encode/hash/",
+      "name": "Hash & HMAC Generator",
+      "icon": "#️⃣",
+      "title": "Hash & HMAC Generator Online – MD5, SHA-1, SHA-256, SHA-512",
+      "desc": "Compute MD5, SHA-1, SHA-256, SHA-384, SHA-512 digests and HMAC signatures in real time inside your browser.",
+      "keywords": "md5 sha1 sha256 sha384 sha512 hash hmac checksum digest generator",
+      "html": "features/hash/index.html",
+      "css": "features/hash/style.css",
+      "js": "features/hash/script.js"
     },
     {
       "id": "escape-java",
@@ -232,6 +245,19 @@
       "libs": ["https://cdn.jsdelivr.net/npm/js-beautify@1.14.7/js/lib/beautify-css.min.js"]
     },
     {
+      "id": "diff",
+      "group": "format",
+      "path": "/format/diff/",
+      "name": "Diff Checker",
+      "icon": "🔍",
+      "title": "Online Diff Checker – Compare Text, Code & JSON",
+      "desc": "Compare two blocks of text, code, or JSON line by line with color-coded additions and removals.",
+      "keywords": "diff checker compare text json code side by side patch",
+      "html": "features/diff/index.html",
+      "css": "features/diff/style.css",
+      "js": "features/diff/script.js"
+    },
+    {
       "id": "text-formatter",
       "group": "utility",
       "path": "/utilities/text-formatter/",
@@ -254,6 +280,45 @@
       "keywords": "random password uuid hex alphanumeric generator",
       "html": "features/random-generator/index.html",
       "js": "features/random-generator/script.js"
+    },
+    {
+      "id": "timestamp",
+      "group": "utility",
+      "path": "/utilities/timestamp/",
+      "name": "Timestamp Converter",
+      "icon": "⏱️",
+      "title": "Unix Timestamp & Epoch Converter Online",
+      "desc": "Convert Unix timestamps (seconds & milliseconds) to ISO 8601, UTC, local time, and Vietnam (UTC+7), and back.",
+      "keywords": "unix timestamp epoch converter date iso 8601 utc milliseconds",
+      "html": "features/timestamp/index.html",
+      "css": "features/timestamp/style.css",
+      "js": "features/timestamp/script.js"
+    },
+    {
+      "id": "regex",
+      "group": "utility",
+      "path": "/utilities/regex/",
+      "name": "Regex Tester",
+      "icon": "🧪",
+      "title": "Online Regex Tester & Debugger with Highlighting",
+      "desc": "Test regular expressions in real time with match highlighting, capture groups, replacement preview, and common presets.",
+      "keywords": "regex tester regular expression debugger match replace pattern",
+      "html": "features/regex/index.html",
+      "css": "features/regex/style.css",
+      "js": "features/regex/script.js"
+    },
+    {
+      "id": "cron",
+      "group": "utility",
+      "path": "/utilities/cron/",
+      "name": "Cron Explainer",
+      "icon": "🗓️",
+      "title": "Cron Expression Parser & Next Schedule Calculator",
+      "desc": "Translate 5-field cron expressions into plain English and preview the next scheduled run times.",
+      "keywords": "cron expression parser explainer schedule crontab next run",
+      "html": "features/cron/index.html",
+      "css": "features/cron/style.css",
+      "js": "features/cron/script.js"
     }
   ]
 }

@@ -1,15 +1,8 @@
 <div class="card tool">
-    <div class="field">
-        <div class="field-head">
-            <label for="escape-input">Input</label>
-            <span class="field-meta" data-count="input"></span>
-        </div>
-        <textarea id="escape-input" data-role="input" rows="8" spellcheck="false"></textarea>
-    </div>
-
     <div class="tool-actions">
         <button type="button" class="btn" data-action="escape">Escape</button>
         <button type="button" class="btn btn-outline" data-action="unescape">Unescape</button>
+        <button type="button" class="btn btn-outline" data-action="swap" title="Move result back to input">⇅ Swap</button>
         <span class="spacer"></span>
         <button type="button" class="btn btn-ghost" data-action="example">Try example</button>
         <button type="button" class="btn btn-ghost" data-action="clear">Clear</button>
@@ -17,13 +10,29 @@
 
     <p class="tool-error" data-role="error" role="alert" hidden></p>
 
-    <div class="field">
-        <div class="field-head">
-            <label for="escape-output">Result</label>
-            <span class="field-meta" data-count="output"></span>
-            <button type="button" class="btn btn-sm btn-outline" data-action="copy">📋 Copy</button>
+    <div class="tool-split">
+        <div class="field">
+            <div class="field-head">
+                <label for="escape-input">Input</label>
+                <span class="field-meta" data-count="input"></span>
+                <span class="field-head-actions">
+                    <button type="button" class="btn btn-sm btn-outline" data-action="paste">📋 Paste</button>
+                </span>
+            </div>
+            <textarea id="escape-input" data-role="input" rows="12" spellcheck="false"></textarea>
         </div>
-        <textarea id="escape-output" data-role="output" rows="8" readonly spellcheck="false"></textarea>
+
+        <div class="field">
+            <div class="field-head">
+                <label for="escape-output">Result</label>
+                <span class="field-meta" data-count="output"></span>
+                <span class="field-head-actions">
+                    <button type="button" class="btn btn-sm btn-outline" data-action="copy">📋 Copy</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-action="download" data-download="escaped.txt">⬇️</button>
+                </span>
+            </div>
+            <textarea id="escape-output" data-role="output" rows="12" readonly spellcheck="false"></textarea>
+        </div>
     </div>
 
     <p class="tool-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> in the input box to Escape quickly.</p>

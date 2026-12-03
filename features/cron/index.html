@@ -1,0 +1,40 @@
+<div class="card tool cron-tool">
+    <div class="field">
+        <div class="field-head">
+            <label for="cron-input">Cron Expression (5 fields: minute hour day-of-month month day-of-week)</label>
+            <button type="button" class="btn btn-sm btn-outline" id="cron-copy">📋 Copy</button>
+        </div>
+        <input type="text" id="cron-input" class="cron-main-input" value="*/15 9-17 * * 1-5" autocomplete="off" spellcheck="false" placeholder="* * * * *">
+    </div>
+
+    <div class="cron-presets">
+        <span>Presets:</span>
+        <button type="button" class="btn btn-sm btn-outline" data-cron="*/5 * * * *">Every 5 min</button>
+        <button type="button" class="btn btn-sm btn-outline" data-cron="0 * * * *">Hourly</button>
+        <button type="button" class="btn btn-sm btn-outline" data-cron="0 9 * * *">Daily 09:00</button>
+        <button type="button" class="btn btn-sm btn-outline" data-cron="0 9 * * 1-5">Weekdays 09:00</button>
+        <button type="button" class="btn btn-sm btn-outline" data-cron="0 0 * * 0">Weekly Sun</button>
+        <button type="button" class="btn btn-sm btn-outline" data-cron="0 0 1 * *">Monthly 1st</button>
+    </div>
+
+    <p class="tool-error" id="cron-error" role="alert" hidden></p>
+
+    <div class="cron-summary" id="cron-summary" hidden>
+        <div class="cron-human" id="cron-human"></div>
+        <div class="cron-fields" id="cron-fields"></div>
+    </div>
+
+    <div class="cron-runs" id="cron-runs" hidden>
+        <h3>Next 8 Scheduled Runs</h3>
+        <div class="cron-table-wrap">
+            <table class="cron-table">
+                <thead>
+                    <tr><th>#</th><th>Local Time</th><th>UTC (ISO 8601)</th></tr>
+                </thead>
+                <tbody id="cron-runs-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="tool-hint">Supports <code>*</code>, lists (<code>1,15</code>), ranges (<code>1-5</code>), steps (<code>*/5</code>, <code>1-30/5</code>), and names (<code>MON-FRI</code>, <code>JAN-DEC</code>). Day of week: <code>0</code> or <code>7</code> = Sunday.</p>
+</div>

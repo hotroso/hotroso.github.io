@@ -1,15 +1,8 @@
 <div class="card tool">
-    <div class="field">
-        <div class="field-head">
-            <label for="b64-input">Input</label>
-            <span class="field-meta" data-count="input"></span>
-        </div>
-        <textarea id="b64-input" data-role="input" rows="8" spellcheck="false" placeholder="Enter text to encode, or a Base64 string to decode…"></textarea>
-    </div>
-
     <div class="tool-actions">
         <button type="button" class="btn" data-action="encode">Encode</button>
         <button type="button" class="btn btn-outline" data-action="decode">Decode</button>
+        <button type="button" class="btn btn-outline" data-action="swap" title="Move result back to input">⇅ Swap</button>
         <span class="spacer"></span>
         <button type="button" class="btn btn-ghost" data-action="example">Try example</button>
         <button type="button" class="btn btn-ghost" data-action="clear">Clear</button>
@@ -17,13 +10,29 @@
 
     <p class="tool-error" data-role="error" role="alert" hidden></p>
 
-    <div class="field">
-        <div class="field-head">
-            <label for="b64-output">Result</label>
-            <span class="field-meta" data-count="output"></span>
-            <button type="button" class="btn btn-sm btn-outline" data-action="copy">📋 Copy</button>
+    <div class="tool-split">
+        <div class="field">
+            <div class="field-head">
+                <label for="b64-input">Input</label>
+                <span class="field-meta" data-count="input"></span>
+                <span class="field-head-actions">
+                    <button type="button" class="btn btn-sm btn-outline" data-action="paste">📋 Paste</button>
+                </span>
+            </div>
+            <textarea id="b64-input" data-role="input" rows="12" spellcheck="false" placeholder="Enter text to encode, or a Base64 string to decode…"></textarea>
         </div>
-        <textarea id="b64-output" data-role="output" rows="8" readonly spellcheck="false"></textarea>
+
+        <div class="field">
+            <div class="field-head">
+                <label for="b64-output">Result</label>
+                <span class="field-meta" data-count="output"></span>
+                <span class="field-head-actions">
+                    <button type="button" class="btn btn-sm btn-outline" data-action="copy">📋 Copy</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-action="download" data-download="base64.txt">⬇️</button>
+                </span>
+            </div>
+            <textarea id="b64-output" data-role="output" rows="12" readonly spellcheck="false"></textarea>
+        </div>
     </div>
 
     <p class="tool-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to encode quickly. URL-safe Base64 (<code>-</code>, <code>_</code>) and missing <code>=</code> padding are accepted when decoding.</p>

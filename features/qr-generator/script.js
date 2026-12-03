@@ -1,9 +1,8 @@
-// QR Generator
+// QR Generator – Nayuki qrcodegen, 2-column workbench, Text/WiFi/vCard templates, PNG & SVG export
 (function () {
     const CLIENT_KEY = 'qr_client_id';
-    // Dung lượng thực tế phụ thuộc mức EC. Với M khoảng 1.2–1.5KB byte mode vẫn ổn.
-    // Cảnh báo sớm để người dùng biết QR sẽ dày và khó quét.
     const MAX_RECOMMENDED = 900;
+    const utf8Encoder = new TextEncoder();
 
     function getClientId() {
         let id = localStorage.getItem(CLIENT_KEY);
@@ -19,27 +18,21 @@
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    const utf8Encoder = new TextEncoder();
+    function escWifi(s) {
+        return String(s || '').replace(/([\\;,:"])/g, '\\$1');
+    }
 
-    /** Đếm chính xác số byte UTF-8 */
     function estimateBytes(text) {
         return utf8Encoder.encode(String(text || '')).length;
     }
 
-    /** Map mức EC sang hằng số của Nayuki qrcodegen */
     function toCorrectLevel(level) {
         const Ecc = qrcodegen.QrCode.Ecc;
-        const map = {
-            L: Ecc.LOW,
-            M: Ecc.MEDIUM,
-            Q: Ecc.QUARTILE,
-            H: Ecc.HIGH
-        };
+        const map = { L: Ecc.LOW, M: Ecc.MEDIUM, Q: Ecc.QUARTILE, H: Ecc.HIGH };
         return map[level] ?? Ecc.MEDIUM;
     }
 
-    /** Vẽ QR sắc nét bằng module nguyên + viền trắng (quiet zone) chuẩn ISO */
-    function drawQrToCanvas(qr, targetSize = 400, border = 4) {
+    function drawQrToCanvas(qr, targetSize, fg, bg, border = 4) {
         const totalModules = qr.size + border * 2;
         const scale = Math.max(4, Math.ceil(targetSize / totalModules));
         const px = totalModules * scale;
@@ -51,9 +44,9 @@
         canvas.setAttribute('aria-label', 'Generated QR code');
 
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = bg;
         ctx.fillRect(0, 0, px, px);
-        ctx.fillStyle = '#000000';
+        ctx.fillStyle = fg;
         for (let y = 0; y < qr.size; y++) {
             for (let x = 0; x < qr.size; x++) {
                 if (qr.getModule(x, y)) {
@@ -64,26 +57,65 @@
         return canvas;
     }
 
+    function buildQrSvg(qr, fg, bg, border = 4) {
+        const size = qr.size + border * 2;
+        const parts = [];
+        for (let y = 0; y < qr.size; y++) {
+            for (let x = 0; x < qr.size; x++) {
+                if (qr.getModule(x, y)) {
+                    parts.push(`M${x + border},${y + border}h1v1h-1z`);
+                }
+            }
+        }
+        return `<?xml version="1.0" encoding="UTF-8"?>\n` +
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges">\n` +
+            `  <rect width="100%" height="100%" fill="${bg}"/>\n` +
+            `  <path d="${parts.join('')}" fill="${fg}"/>\n` +
+            `</svg>\n`;
+    }
+
     Tools.register('qr-generator', {
         init(root) {
-            const input = root.querySelector('#qr-content');
-            const form = root.querySelector('#qr-generation-form');
-            const countEl = root.querySelector('#countchars');
-            const byteEl = root.querySelector('#byte-estimate');
-            const errorEl = root.querySelector('#qr-error');
-            const qrBox = root.querySelector('#qr-code');
-            const downloadBtn = root.querySelector('#qr-download');
-            const ecSelect = root.querySelector('#qr-ec-level');
-            const scanList = root.querySelector('#qr-scan-list');
-            const tableWrap = root.querySelector('#scan-table-wrap');
-            const pagination = root.querySelector('#scan-pagination');
+            const $ = (sel) => root.querySelector(sel);
+            const input = $('#qr-content');
+            const form = $('#qr-generation-form');
+            const countEl = $('#countchars');
+            const byteEl = $('#byte-estimate');
+            const errorEl = $('#qr-error');
+            const qrBox = $('#qr-code');
+            const placeholderEl = $('#qr-placeholder');
+            const previewMetaEl = $('#qr-preview-meta');
+            const downloadWrap = $('#qr-download-actions');
+            const downloadPngBtn = $('#qr-download');
+            const downloadSvgBtn = $('#qr-download-svg');
+            const ecSelect = $('#qr-ec-level');
+            const sizeSelect = $('#qr-size');
+            const fgInput = $('#qr-fg-color');
+            const bgInput = $('#qr-bg-color');
+            const scanList = $('#qr-scan-list');
+            const tableWrap = $('#scan-table-wrap');
+            const pagination = $('#scan-pagination');
+
+            const wifiSsid = $('#qr-wifi-ssid');
+            const wifiPass = $('#qr-wifi-pass');
+            const wifiAuth = $('#qr-wifi-auth');
+            const wifiHidden = $('#qr-wifi-hidden');
+
+            const vcName = $('#qr-vc-name');
+            const vcPhone = $('#qr-vc-phone');
+            const vcEmail = $('#qr-vc-email');
+            const vcOrg = $('#qr-vc-org');
+            const vcUrl = $('#qr-vc-url');
+
+            let mode = 'text';
             let currentPage = 1;
             let active = true;
+            let lastQr = null;
+            let lastText = '';
 
             const setError = (msg) => {
                 errorEl.textContent = msg || '';
                 errorEl.hidden = !msg;
-                input.setAttribute('aria-invalid', msg ? 'true' : 'false');
             };
 
             const updateCount = () => {
@@ -95,31 +127,86 @@
                 }
             };
 
-            /**
-             * Tạo QR với mức EC chỉ định bằng Nayuki qrcodegen.
-             * Hỗ trợ đầy đủ UTF-8 (tiếng Việt, emoji) và mọi độ dài 1..2953 byte.
-             */
+            const switchMode = (nextMode) => {
+                mode = nextMode;
+                root.querySelectorAll('.qr-mode-tab').forEach(btn => {
+                    const isAct = btn.dataset.qrMode === nextMode;
+                    btn.classList.toggle('active', isAct);
+                    btn.setAttribute('aria-selected', String(isAct));
+                });
+                root.querySelectorAll('.qr-mode-panel').forEach(panel => {
+                    panel.hidden = panel.dataset.qrPanel !== nextMode;
+                });
+                setError('');
+            };
+
+            root.querySelectorAll('.qr-mode-tab').forEach(btn => {
+                btn.addEventListener('click', () => switchMode(btn.dataset.qrMode));
+            });
+
+            const buildPayload = () => {
+                if (mode === 'wifi') {
+                    const ssid = wifiSsid.value.trim();
+                    if (!ssid) throw new Error('Please enter the WiFi network name (SSID).');
+                    const auth = wifiAuth.value;
+                    const pass = auth === 'nopass' ? '' : wifiPass.value;
+                    const hidden = wifiHidden.checked ? 'H:true;' : '';
+                    return `WIFI:T:${auth};S:${escWifi(ssid)};P:${escWifi(pass)};${hidden};`;
+                }
+                if (mode === 'vcard') {
+                    const name = vcName.value.trim();
+                    const phone = vcPhone.value.trim();
+                    const email = vcEmail.value.trim();
+                    const org = vcOrg.value.trim();
+                    const url = vcUrl.value.trim();
+                    if (!name && !phone && !email) {
+                        throw new Error('Please enter at least a name, phone number, or email.');
+                    }
+                    const lines = ['BEGIN:VCARD', 'VERSION:3.0'];
+                    if (name) {
+                        lines.push(`FN:${name}`);
+                        lines.push(`N:${name};;;;`);
+                    }
+                    if (org) lines.push(`ORG:${org}`);
+                    if (phone) lines.push(`TEL:${phone}`);
+                    if (email) lines.push(`EMAIL:${email}`);
+                    if (url) lines.push(`URL:${url}`);
+                    lines.push('END:VCARD');
+                    return lines.join('\n');
+                }
+                const text = input.value.trim();
+                if (!text) throw new Error('Please enter some content.');
+                return text;
+            };
+
             function tryRender(text, level) {
                 const qr = qrcodegen.QrCode.encodeText(text, toCorrectLevel(level));
-                const canvas = drawQrToCanvas(qr, 400, 4);
+                const size = parseInt(sizeSelect?.value || '400', 10) || 400;
+                const fg = fgInput?.value || '#000000';
+                const bg = bgInput?.value || '#ffffff';
+                const canvas = drawQrToCanvas(qr, size, fg, bg, 4);
+
                 qrBox.innerHTML = '';
                 qrBox.appendChild(canvas);
+                qrBox.style.background = bg;
                 qrBox.hidden = false;
-                downloadBtn.hidden = false;
+                if (placeholderEl) placeholderEl.hidden = true;
+                if (downloadWrap) downloadWrap.hidden = false;
+
+                lastQr = qr;
+                lastText = text;
+                if (previewMetaEl) {
+                    const bytes = estimateBytes(text);
+                    previewMetaEl.textContent = `Version ${qr.version} · ${qr.size}×${qr.size} modules · EC ${level} · ${bytes} bytes`;
+                    previewMetaEl.hidden = false;
+                }
                 return true;
             }
 
-            /**
-             * Thử mức EC được chọn trước.
-             * Nếu thất bại vì "quá dài", tự hạ dần mức EC (H→Q→M→L)
-             * để vẫn tạo được QR thay vì báo lỗi ngay.
-             */
             function renderWithFallback(text, preferredLevel) {
                 const order = ['H', 'Q', 'M', 'L'];
                 const startIdx = order.indexOf(preferredLevel);
-                const tryOrder = startIdx >= 0
-                    ? order.slice(startIdx)
-                    : ['M', 'L'];
+                const tryOrder = startIdx >= 0 ? order.slice(startIdx) : ['M', 'L'];
 
                 let lastError = null;
                 for (const level of tryOrder) {
@@ -132,8 +219,7 @@
                     } catch (e) {
                         lastError = e;
                         const msg = (e && e.message) ? String(e.message) : '';
-                        const isCapacity = /data too long|too long data|code length overflow|data length/i.test(msg);
-                        if (!isCapacity) {
+                        if (!/data too long|too long data|code length overflow|data length/i.test(msg)) {
                             throw e;
                         }
                     }
@@ -141,12 +227,13 @@
                 throw lastError || new Error('Data too long');
             }
 
-            function generate() {
+            function generate({ skipConfirm = false } = {}) {
                 setError('');
-                const text = input.value.trim();
-                if (!text) {
-                    setError('Please enter some content.');
-                    input.focus();
+                let text;
+                try {
+                    text = buildPayload();
+                } catch (e) {
+                    setError(e.message);
                     return;
                 }
 
@@ -158,8 +245,7 @@
                 const preferred = (ecSelect && ecSelect.value) || 'M';
                 const bytes = estimateBytes(text);
 
-                // Cảnh báo sớm (không chặn hoàn toàn)
-                if (text.length > MAX_RECOMMENDED || bytes > 1200) {
+                if (!skipConfirm && (text.length > MAX_RECOMMENDED || bytes > 1200)) {
                     const ok = confirm(
                         `Content is quite long (~${bytes} bytes). The QR will be dense and may be hard to scan on some devices.\n\nContinue anyway?`
                     );
@@ -170,7 +256,10 @@
                     renderWithFallback(text, preferred);
                 } catch (e) {
                     qrBox.hidden = true;
-                    downloadBtn.hidden = true;
+                    if (placeholderEl) placeholderEl.hidden = false;
+                    if (downloadWrap) downloadWrap.hidden = true;
+                    if (previewMetaEl) previewMetaEl.hidden = true;
+                    lastQr = null;
                     const msg = (e && e.message) ? String(e.message) : '';
                     if (/data too long|too long data|code length overflow/i.test(msg)) {
                         setError('Content is too long for a QR code (max 2,953 bytes even at Level L). Please shorten it and try again.');
@@ -184,17 +273,31 @@
                 if (Auth.isLoggedIn()) sendToServer(text).then(() => loadScanList(1));
             }
 
-            function download() {
+            function downloadPng() {
                 const canvas = qrBox.querySelector('canvas');
-                const img = qrBox.querySelector('img');
-                const url = canvas ? canvas.toDataURL('image/png') : (img && img.src);
-                if (!url) return;
+                if (!canvas) return;
                 const a = document.createElement('a');
-                a.href = url;
+                a.href = canvas.toDataURL('image/png');
                 a.download = 'qr-code.png';
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
+            }
+
+            function downloadSvg() {
+                if (!lastQr) return;
+                const fg = fgInput?.value || '#000000';
+                const bg = bgInput?.value || '#ffffff';
+                const svg = buildQrSvg(lastQr, fg, bg, 4);
+                const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'qr-code.svg';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
             }
 
             async function sendToServer(qrContent) {
@@ -267,7 +370,6 @@
                 pagination.innerHTML = btns;
             }
 
-            // Sự kiện
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
                 generate();
@@ -276,35 +378,62 @@
                 setError('');
                 updateCount();
             });
-            input.addEventListener('keydown', (e) => {
+            form.addEventListener('keydown', (e) => {
                 if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                     e.preventDefault();
                     generate();
                 }
             });
-            if (ecSelect) {
-                ecSelect.addEventListener('change', () => {
-                    // Nếu đã có QR, tạo lại với mức mới
-                    if (!qrBox.hidden && input.value.trim()) {
-                        generate();
-                    }
+
+            [ecSelect, sizeSelect, fgInput, bgInput].forEach(el => {
+                el?.addEventListener('change', () => {
+                    if (lastQr && lastText) generate({ skipConfirm: true });
                 });
-            }
-            downloadBtn.addEventListener('click', download);
-            root.querySelector('#qr-example').addEventListener('click', () => {
-                input.value = 'https://hotroso.github.io';
-                updateCount();
-                generate();
             });
-            root.querySelector('#qr-clear').addEventListener('click', () => {
+
+            downloadPngBtn.addEventListener('click', downloadPng);
+            downloadSvgBtn.addEventListener('click', downloadSvg);
+
+            $('#qr-example').addEventListener('click', () => {
+                if (mode === 'wifi') {
+                    wifiSsid.value = 'CoffeeShop_Free_WiFi';
+                    wifiPass.value = 'welcome2026';
+                    wifiAuth.value = 'WPA';
+                    wifiHidden.checked = false;
+                } else if (mode === 'vcard') {
+                    vcName.value = 'Digital Solutions Support';
+                    vcPhone.value = '+84 901 234 567';
+                    vcEmail.value = 'support@hotroso.github.io';
+                    vcOrg.value = 'Hotroso DevTools';
+                    vcUrl.value = 'https://hotroso.github.io';
+                } else {
+                    input.value = 'https://hotroso.github.io';
+                    updateCount();
+                }
+                generate({ skipConfirm: true });
+            });
+
+            $('#qr-clear').addEventListener('click', () => {
                 input.value = '';
+                wifiSsid.value = '';
+                wifiPass.value = '';
+                wifiHidden.checked = false;
+                vcName.value = '';
+                vcPhone.value = '';
+                vcEmail.value = '';
+                vcOrg.value = '';
+                vcUrl.value = '';
                 updateCount();
                 setError('');
                 qrBox.innerHTML = '';
                 qrBox.hidden = true;
-                downloadBtn.hidden = true;
-                input.focus();
+                if (placeholderEl) placeholderEl.hidden = false;
+                if (downloadWrap) downloadWrap.hidden = true;
+                if (previewMetaEl) previewMetaEl.hidden = true;
+                lastQr = null;
+                lastText = '';
             });
+
             pagination.addEventListener('click', (e) => {
                 const btn = e.target.closest('.pg-btn');
                 if (btn) loadScanList(+btn.dataset.page);
@@ -318,7 +447,6 @@
             if (Auth.isLoggedIn()) loadScanList(1);
             updateCount();
 
-            // Dọn dẹp khi rời công cụ
             return () => {
                 active = false;
                 document.removeEventListener('auth:login', onLogin);

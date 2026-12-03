@@ -1,0 +1,57 @@
+<div class="card tool hash-tool">
+    <div class="field">
+        <div class="field-head">
+            <label for="hash-input">Input Text</label>
+            <span class="field-meta" id="hash-input-meta">0 chars · 0 bytes</span>
+            <span class="field-head-actions">
+                <button type="button" class="btn btn-sm btn-outline" id="hash-paste">📋 Paste</button>
+            </span>
+        </div>
+        <textarea id="hash-input" rows="5" spellcheck="false" placeholder="Type or paste any text to compute MD5, SHA-1, SHA-256, SHA-384, SHA-512 in real time…"></textarea>
+    </div>
+
+    <div class="hash-controls">
+        <div class="field hash-secret-field">
+            <label for="hash-secret">HMAC Secret Key <small>(optional — enables HMAC-SHA1/256/384/512)</small></label>
+            <input type="text" id="hash-secret" class="hash-input-line" autocomplete="off" spellcheck="false" placeholder="Leave empty for standard digest hashes…">
+        </div>
+        <div class="hash-toggles">
+            <label class="hash-check">
+                <input type="checkbox" id="hash-upper">
+                <span>UPPERCASE</span>
+            </label>
+            <button type="button" class="btn btn-ghost" id="hash-example">Try example</button>
+            <button type="button" class="btn btn-ghost" id="hash-clear">Clear</button>
+        </div>
+    </div>
+
+    <div class="hash-results" id="hash-results">
+        <div class="hash-row" data-alg="MD5">
+            <span class="hash-alg">MD5</span>
+            <code class="hash-val" id="hash-md5">—</code>
+            <button type="button" class="btn btn-sm btn-outline" data-copy-id="hash-md5">📋 Copy</button>
+        </div>
+        <div class="hash-row" data-alg="SHA-1">
+            <span class="hash-alg" id="hash-label-sha1">SHA-1</span>
+            <code class="hash-val" id="hash-sha1">—</code>
+            <button type="button" class="btn btn-sm btn-outline" data-copy-id="hash-sha1">📋 Copy</button>
+        </div>
+        <div class="hash-row" data-alg="SHA-256">
+            <span class="hash-alg" id="hash-label-sha256">SHA-256</span>
+            <code class="hash-val" id="hash-sha256">—</code>
+            <button type="button" class="btn btn-sm btn-outline" data-copy-id="hash-sha256">📋 Copy</button>
+        </div>
+        <div class="hash-row" data-alg="SHA-384">
+            <span class="hash-alg" id="hash-label-sha384">SHA-384</span>
+            <code class="hash-val" id="hash-sha384">—</code>
+            <button type="button" class="btn btn-sm btn-outline" data-copy-id="hash-sha384">📋 Copy</button>
+        </div>
+        <div class="hash-row" data-alg="SHA-512">
+            <span class="hash-alg" id="hash-label-sha512">SHA-512</span>
+            <code class="hash-val" id="hash-sha512">—</code>
+            <button type="button" class="btn btn-sm btn-outline" data-copy-id="hash-sha512">📋 Copy</button>
+        </div>
+    </div>
+
+    <p class="tool-hint">All hashes and HMACs are calculated locally in your browser using Web Crypto API (UTF-8 encoding). MD5 is for checksums only — use SHA-256 or SHA-512 for security.</p>
+</div>

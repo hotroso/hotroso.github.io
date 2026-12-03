@@ -127,12 +127,59 @@
             updateCounts();
         }
 
-        root.addEventListener('click', (e) => {
+        root.addEventListener('click', async (e) => {
             const btn = e.target.closest('[data-action]');
             if (!btn || !root.contains(btn)) return;
             const name = btn.dataset.action;
             if (name === 'copy') {
                 copy(output ? output.value : '');
+            } else if (name === 'paste') {
+                if (!input) return;
+                try {
+                    const clip = await navigator.clipboard.readText();
+                    if (!clip) {
+                        toast('Clipboard is empty', 'info');
+                        return;
+                    }
+                    input.value = clip;
+                    setError('');
+                    updateCounts();
+                    input.focus();
+                    toast('Pasted');
+                } catch {
+                    toast('Clipboard access blocked. Press Ctrl+V to paste.', 'info');
+                    input.focus();
+                }
+            } else if (name === 'swap') {
+                if (!input || !output) return;
+                if (!output.value) {
+                    toast('Nothing to swap yet', 'info');
+                    return;
+                }
+                const prevOut = output.value;
+                output.value = '';
+                input.value = prevOut;
+                setError('');
+                updateCounts();
+                input.focus();
+                toast('Moved result to input');
+            } else if (name === 'download') {
+                const content = output ? output.value : '';
+                if (!content) {
+                    toast('Nothing to download yet', 'info');
+                    return;
+                }
+                const filename = btn.dataset.download || 'output.txt';
+                const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                toast('Downloaded ' + filename);
             } else if (name === 'clear') {
                 if (input) input.value = '';
                 if (output) output.value = '';

@@ -253,9 +253,60 @@ body.sidebar-resizing {
 }
 
 .sidebar-header {
-    padding: 18px 16px 14px;
+    padding: 16px 14px 12px;
     border-bottom: 1px solid var(--sidebar-border);
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.sidebar-brand-wrap {
+    min-width: 0;
+}
+
+.sidebar-collapse-btn,
+.sidebar-expand-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.sidebar-collapse-btn:hover,
+.sidebar-expand-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.sidebar-expand-btn {
+    display: none;
+}
+
+html.sidebar-collapsed .sidebar {
+    width: 0 !important;
+    min-width: 0 !important;
+    overflow: hidden;
+    border-right: none;
+}
+
+html.sidebar-collapsed .sidebar-resizer {
+    display: none;
+}
+
+html.sidebar-collapsed .sidebar-expand-btn {
+    display: inline-flex;
 }
 
 .sidebar-header .brand {
@@ -278,17 +329,33 @@ body.sidebar-resizing {
 
 .sidebar-search {
     padding: 12px 12px 6px;
+    position: relative;
 }
 
 .sidebar-search input {
     width: 100%;
-    padding: 9px 12px;
+    padding: 9px 56px 9px 12px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--sidebar-border);
     background: var(--sidebar-input-bg);
     color: var(--sidebar-text);
     font-size: 13px;
     font-family: inherit;
+}
+
+.sidebar-search-kbd {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-28%);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-muted);
+    pointer-events: none;
 }
 
 .sidebar-search input::placeholder { color: var(--sidebar-muted); }
@@ -1040,7 +1107,16 @@ textarea[aria-invalid="true"] { border-color: var(--danger); }
         transition: left 0.25s ease;
     }
 
-    .sidebar-resizer { display: none; }
+    .sidebar-resizer,
+    .sidebar-collapse-btn,
+    .sidebar-expand-btn,
+    .sidebar-search-kbd { display: none !important; }
+
+    html.sidebar-collapsed .sidebar {
+        width: 260px !important;
+        overflow: visible;
+        border-right: 1px solid var(--sidebar-border);
+    }
 
     .sidebar.active { left: 0; }
     .sidebar-overlay.active { display: block; }
@@ -1188,4 +1264,40 @@ textarea[aria-invalid="true"] { border-color: var(--danger); }
 
 .menu-group-title a:hover {
     color: var(--sidebar-text);
+}
+
+/* ── 2-Column Split Tool Layout (Desktop >= 1024px) ───────────────────── */
+.tool-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.tool-split .field {
+    margin-bottom: 0;
+}
+
+.tool-split textarea {
+    min-height: 300px;
+}
+
+.tool-split-actions {
+    margin: 14px 0 12px;
+}
+
+.field-head-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+@media (max-width: 1023px) {
+    .tool-split {
+        grid-template-columns: 1fr;
+    }
+    .tool-split textarea {
+        min-height: 180px;
+    }
 }

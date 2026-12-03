@@ -1,0 +1,43 @@
+<div class="card tool ts-tool">
+    <div class="ts-live-bar">
+        <div>
+            <span class="ts-live-label">Current Unix Timestamp</span>
+            <div class="ts-live-nums">
+                <code id="ts-now-sec">—</code>
+                <button type="button" class="btn btn-sm btn-outline" id="ts-copy-now-sec">📋 Copy sec</button>
+                <code id="ts-now-ms">—</code>
+                <button type="button" class="btn btn-sm btn-outline" id="ts-copy-now-ms">📋 Copy ms</button>
+            </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" id="ts-pause">⏸ Pause</button>
+    </div>
+
+    <div class="ts-grid">
+        <div class="ts-panel">
+            <h3>Timestamp → Date</h3>
+            <div class="field">
+                <label for="ts-input">Unix timestamp (seconds or milliseconds)</label>
+                <div class="ts-input-row">
+                    <input type="text" id="ts-input" class="ts-line-input" placeholder="e.g. 1764734400 or 1764734400000" autocomplete="off" spellcheck="false">
+                    <button type="button" class="btn" id="ts-use-now">Now</button>
+                </div>
+            </div>
+            <p class="tool-error" id="ts-err-1" role="alert" hidden></p>
+            <dl class="ts-result-list" id="ts-date-out"></dl>
+        </div>
+
+        <div class="ts-panel">
+            <h3>Date → Timestamp</h3>
+            <div class="field">
+                <label for="ts-date-input">Local Date &amp; Time</label>
+                <input type="datetime-local" id="ts-date-input" class="ts-line-input" step="1">
+            </div>
+            <div class="field">
+                <label for="ts-iso-input">Or ISO 8601 / RFC 2822 string</label>
+                <input type="text" id="ts-iso-input" class="ts-line-input" placeholder="2026-12-03T10:00:00+07:00" autocomplete="off" spellcheck="false">
+            </div>
+            <p class="tool-error" id="ts-err-2" role="alert" hidden></p>
+            <dl class="ts-result-list" id="ts-epoch-out"></dl>
+        </div>
+    </div>
+</div>

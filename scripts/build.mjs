@@ -39,6 +39,7 @@ const THEME_INIT_SCRIPT = `<script>
             document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
             var sw = parseInt(localStorage.getItem('sidebar_width'), 10);
             if (sw >= 180 && sw <= 480) document.documentElement.style.setProperty('--sidebar-w', sw + 'px');
+            if (localStorage.getItem('sidebar_collapsed') === '1') document.documentElement.classList.add('sidebar-collapsed');
         } catch (e) { document.documentElement.dataset.theme = 'light'; }
     </script>`;
 
@@ -147,11 +148,15 @@ ${ldScripts}
         <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <a class="brand" href="/">DevTools</a>
-                <p class="tagline">Free developer utilities</p>
+                <div class="sidebar-brand-wrap">
+                    <a class="brand" href="/">DevTools</a>
+                    <p class="tagline">Free developer utilities</p>
+                </div>
+                <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">«</button>
             </div>
             <div class="sidebar-search">
                 <input type="search" id="sidebar-search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+                <span class="sidebar-search-kbd" aria-hidden="true">Ctrl+K</span>
             </div>
             <nav class="sidebar-menu" id="sidebar-menu" aria-label="Tools">
 ${renderSidebar(activeId)}
@@ -164,6 +169,7 @@ ${renderSidebar(activeId)}
         <main class="main-content">
             <header class="header">
                 <button class="menu-toggle" id="menu-toggle" type="button" onclick="toggleSidebar()" aria-label="Open tools menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <button class="sidebar-expand-btn" id="sidebar-expand-btn" type="button" aria-label="Expand sidebar" title="Expand sidebar">»</button>
                 <${headerTag} id="page-title">${esc(headerTitle)}</${headerTag}>
                 <div class="header-actions">
                     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>

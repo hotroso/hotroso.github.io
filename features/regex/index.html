@@ -1,0 +1,63 @@
+<div class="card tool regex-tool">
+    <div class="regex-bar">
+        <div class="regex-pattern-wrap">
+            <span class="regex-slash">/</span>
+            <input type="text" id="rx-pattern" class="regex-input" placeholder="Enter regular expression pattern…" autocomplete="off" spellcheck="false">
+            <span class="regex-slash">/</span>
+            <input type="text" id="rx-flags" class="regex-flags" value="gm" maxlength="6" aria-label="Regex flags" title="Flags: g, i, m, s, u" autocomplete="off" spellcheck="false">
+        </div>
+        <button type="button" class="btn btn-ghost" id="rx-clear">Clear</button>
+    </div>
+
+    <div class="regex-presets">
+        <span>Presets:</span>
+        <button type="button" class="btn btn-sm btn-outline" data-rx-preset="email">Email</button>
+        <button type="button" class="btn btn-sm btn-outline" data-rx-preset="vnphone">VN Phone</button>
+        <button type="button" class="btn btn-sm btn-outline" data-rx-preset="url">URL</button>
+        <button type="button" class="btn btn-sm btn-outline" data-rx-preset="ipv4">IPv4</button>
+        <button type="button" class="btn btn-sm btn-outline" data-rx-preset="date">ISO Date</button>
+        <button type="button" class="btn btn-sm btn-outline" data-rx-preset="hex">Hex Color</button>
+    </div>
+
+    <p class="tool-error" id="rx-error" role="alert" hidden></p>
+
+    <div class="tool-split">
+        <div class="field">
+            <div class="field-head">
+                <label for="rx-text">Test String</label>
+                <span class="field-meta" id="rx-count">0 matches</span>
+            </div>
+            <textarea id="rx-text" rows="10" spellcheck="false" placeholder="Enter or paste text to test against your regular expression…"></textarea>
+        </div>
+
+        <div class="field">
+            <div class="field-head">
+                <label>Highlighted Matches</label>
+            </div>
+            <div class="regex-highlight" id="rx-highlight"></div>
+        </div>
+    </div>
+
+    <div class="regex-replace-wrap">
+        <div class="field">
+            <div class="field-head">
+                <label for="rx-replace">Replace With <small>(optional — supports $1, $2, $&amp;)</small></label>
+                <button type="button" class="btn btn-sm btn-outline" id="rx-copy-replaced">📋 Copy Replaced</button>
+            </div>
+            <input type="text" id="rx-replace" class="regex-replace-input" placeholder="Leave empty to skip replacement preview…" autocomplete="off" spellcheck="false">
+        </div>
+        <pre class="regex-replaced-out" id="rx-replaced-out" hidden></pre>
+    </div>
+
+    <div class="regex-matches-wrap" id="rx-matches-wrap" hidden>
+        <h3>Match Details &amp; Capture Groups</h3>
+        <div class="regex-table-wrap">
+            <table class="regex-table">
+                <thead>
+                    <tr><th>#</th><th>Match</th><th>Index</th><th>Groups</th></tr>
+                </thead>
+                <tbody id="rx-matches-body"></tbody>
+            </table>
+        </div>
+    </div>
+</div>

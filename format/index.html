@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Meta Tags -->
-    <title>Free Online Format &amp; Minify Tools – JSON, JavaScript &amp; CSS – DevTools</title>
-    <meta name="description" content="Format, validate, beautify, and minify JSON, JavaScript (Terser), and CSS (CSSO) right in your browser.">
-    <meta name="keywords" content="json formatter format minify validate escape, javascript js minify compress terser, javascript js beautify format prettify, css minify compress csso, css beautify format prettify">
+    <title>Free Online Format, Minify &amp; Diff Tools – JSON, JS, CSS &amp; Diff – DevTools</title>
+    <meta name="description" content="Format, validate, beautify, minify, and diff JSON, JavaScript, CSS, and text directly in your browser.">
+    <meta name="keywords" content="json formatter format minify validate escape, javascript js minify compress terser, javascript js beautify format prettify, css minify compress csso, css beautify format prettify, diff checker compare text json code side by side patch">
     <meta name="author" content="Digital Solutions Support">
     <meta name="copyright" content="© 2026 Digital Solutions Support (hotroso.github.io). All rights reserved.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -16,23 +16,23 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hotroso.github.io/format/">
-    <meta property="og:title" content="Free Online Format &amp; Minify Tools – JSON, JavaScript &amp; CSS – DevTools">
-    <meta property="og:description" content="Format, validate, beautify, and minify JSON, JavaScript (Terser), and CSS (CSSO) right in your browser.">
+    <meta property="og:title" content="Free Online Format, Minify &amp; Diff Tools – JSON, JS, CSS &amp; Diff – DevTools">
+    <meta property="og:description" content="Format, validate, beautify, minify, and diff JSON, JavaScript, CSS, and text directly in your browser.">
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://hotroso.github.io/format/">
-    <meta name="twitter:title" content="Free Online Format &amp; Minify Tools – JSON, JavaScript &amp; CSS – DevTools">
-    <meta name="twitter:description" content="Format, validate, beautify, and minify JSON, JavaScript (Terser), and CSS (CSSO) right in your browser.">
+    <meta name="twitter:title" content="Free Online Format, Minify &amp; Diff Tools – JSON, JS, CSS &amp; Diff – DevTools">
+    <meta name="twitter:description" content="Format, validate, beautify, minify, and diff JSON, JavaScript, CSS, and text directly in your browser.">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      "name": "Free Online Format & Minify Tools – JSON, JavaScript & CSS",
-      "description": "Format, validate, beautify, and minify JSON, JavaScript (Terser), and CSS (CSSO) right in your browser.",
+      "name": "Free Online Format, Minify & Diff Tools – JSON, JS, CSS & Diff",
+      "description": "Format, validate, beautify, minify, and diff JSON, JavaScript, CSS, and text directly in your browser.",
       "url": "https://hotroso.github.io/format/",
       "hasPart": [
         {
@@ -64,6 +64,12 @@
           "name": "CSS Beautify",
           "url": "https://hotroso.github.io/format/css-beautify/",
           "description": "Beautify and re-indent CSS for easier reading and editing."
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Diff Checker",
+          "url": "https://hotroso.github.io/format/diff/",
+          "description": "Compare two blocks of text, code, or JSON line by line with color-coded additions and removals."
         }
       ]
     }
@@ -100,6 +106,7 @@
             document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
             var sw = parseInt(localStorage.getItem('sidebar_width'), 10);
             if (sw >= 180 && sw <= 480) document.documentElement.style.setProperty('--sidebar-w', sw + 'px');
+            if (localStorage.getItem('sidebar_collapsed') === '1') document.documentElement.classList.add('sidebar-collapsed');
         } catch (e) { document.documentElement.dataset.theme = 'light'; }
     </script>
 
@@ -113,11 +120,15 @@
         <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <a class="brand" href="/">DevTools</a>
-                <p class="tagline">Free developer utilities</p>
+                <div class="sidebar-brand-wrap">
+                    <a class="brand" href="/">DevTools</a>
+                    <p class="tagline">Free developer utilities</p>
+                </div>
+                <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">«</button>
             </div>
             <div class="sidebar-search">
                 <input type="search" id="sidebar-search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+                <span class="sidebar-search-kbd" aria-hidden="true">Ctrl+K</span>
             </div>
             <nav class="sidebar-menu" id="sidebar-menu" aria-label="Tools">
 
@@ -148,6 +159,10 @@
                         <a class="menu-item" href="/encode/jwt/" data-feature="jwt" data-search="jwt decoder &amp; signer jwt jwt decoder debugger encoder verifier json web token hs256 hs384 hs512 bearer">
                             <span class="menu-icon" aria-hidden="true">🪪</span>
                             <span class="menu-label">JWT Decoder &amp; Signer</span>
+                        </a>
+                        <a class="menu-item" href="/encode/hash/" data-feature="hash" data-search="hash &amp; hmac generator hash md5 sha1 sha256 sha384 sha512 hash hmac checksum digest generator">
+                            <span class="menu-icon" aria-hidden="true">#️⃣</span>
+                            <span class="menu-label">Hash &amp; HMAC Generator</span>
                         </a>
                     </div>
                 </div>
@@ -199,6 +214,10 @@
                             <span class="menu-icon" aria-hidden="true">💅</span>
                             <span class="menu-label">CSS Beautify</span>
                         </a>
+                        <a class="menu-item" href="/format/diff/" data-feature="diff" data-search="diff checker diff diff checker compare text json code side by side patch">
+                            <span class="menu-icon" aria-hidden="true">🔍</span>
+                            <span class="menu-label">Diff Checker</span>
+                        </a>
                     </div>
                 </div>
                 <div class="menu-group" data-group="utility">
@@ -212,6 +231,18 @@
                             <span class="menu-icon" aria-hidden="true">🎲</span>
                             <span class="menu-label">Random Generator</span>
                         </a>
+                        <a class="menu-item" href="/utilities/timestamp/" data-feature="timestamp" data-search="timestamp converter timestamp unix timestamp epoch converter date iso 8601 utc milliseconds">
+                            <span class="menu-icon" aria-hidden="true">⏱️</span>
+                            <span class="menu-label">Timestamp Converter</span>
+                        </a>
+                        <a class="menu-item" href="/utilities/regex/" data-feature="regex" data-search="regex tester regex regex tester regular expression debugger match replace pattern">
+                            <span class="menu-icon" aria-hidden="true">🧪</span>
+                            <span class="menu-label">Regex Tester</span>
+                        </a>
+                        <a class="menu-item" href="/utilities/cron/" data-feature="cron" data-search="cron explainer cron cron expression parser explainer schedule crontab next run">
+                            <span class="menu-icon" aria-hidden="true">🗓️</span>
+                            <span class="menu-label">Cron Explainer</span>
+                        </a>
                     </div>
                 </div>
                 <p class="menu-empty" hidden>No matching tools found</p>
@@ -224,6 +255,7 @@
         <main class="main-content">
             <header class="header">
                 <button class="menu-toggle" id="menu-toggle" type="button" onclick="toggleSidebar()" aria-label="Open tools menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <button class="sidebar-expand-btn" id="sidebar-expand-btn" type="button" aria-label="Expand sidebar" title="Expand sidebar">»</button>
                 <h1 id="page-title">Format &amp; Minify</h1>
                 <div class="header-actions">
                     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
@@ -237,7 +269,7 @@
                         <span class="sep" aria-hidden="true">/</span>
                         <span aria-current="page">Format &amp; Minify</span>
                     </nav>
-                    <p class="lead">Format, validate, beautify, and minify JSON, JavaScript (Terser), and CSS (CSSO) right in your browser.</p>
+                    <p class="lead">Format, validate, beautify, minify, and diff JSON, JavaScript, CSS, and text directly in your browser.</p>
                     <div class="features-grid" style="margin-top: 20px;">
                         <a class="feature-card" href="/format/json/">
                             <span class="icon" aria-hidden="true">📋</span>
@@ -263,6 +295,11 @@
                             <span class="icon" aria-hidden="true">💅</span>
                             <h3>CSS Beautify</h3>
                             <p>Beautify and re-indent CSS for easier reading and editing.</p>
+                        </a>
+                        <a class="feature-card" href="/format/diff/">
+                            <span class="icon" aria-hidden="true">🔍</span>
+                            <h3>Diff Checker</h3>
+                            <p>Compare two blocks of text, code, or JSON line by line with color-coded additions and removals.</p>
                         </a>
                     </div>
                     <footer class="site-footer">

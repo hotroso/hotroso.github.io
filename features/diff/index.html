@@ -1,0 +1,43 @@
+<div class="card tool diff-tool">
+    <div class="tool-actions">
+        <button type="button" class="btn" id="diff-compare">Compare</button>
+        <button type="button" class="btn btn-outline" id="diff-swap">⇅ Swap</button>
+        <label class="diff-check"><input type="checkbox" id="diff-ignore-ws"> Ignore whitespace</label>
+        <label class="diff-check"><input type="checkbox" id="diff-ignore-case"> Ignore case</label>
+        <label class="diff-check"><input type="checkbox" id="diff-format-json"> Format JSON first</label>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" id="diff-example">Try example</button>
+        <button type="button" class="btn btn-ghost" id="diff-clear">Clear</button>
+    </div>
+
+    <p class="tool-error" id="diff-error" role="alert" hidden></p>
+
+    <div class="tool-split">
+        <div class="field">
+            <div class="field-head">
+                <label for="diff-left">Original</label>
+                <span class="field-meta" id="diff-left-meta">0 lines</span>
+            </div>
+            <textarea id="diff-left" rows="12" spellcheck="false" placeholder="Paste original text or JSON here…"></textarea>
+        </div>
+
+        <div class="field">
+            <div class="field-head">
+                <label for="diff-right">Modified</label>
+                <span class="field-meta" id="diff-right-meta">0 lines</span>
+            </div>
+            <textarea id="diff-right" rows="12" spellcheck="false" placeholder="Paste modified text or JSON here…"></textarea>
+        </div>
+    </div>
+
+    <div class="diff-output-wrap" id="diff-output-wrap" hidden>
+        <div class="diff-summary" id="diff-summary"></div>
+        <div class="diff-table-wrap">
+            <table class="diff-table" aria-label="Diff result">
+                <tbody id="diff-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="tool-hint">Tip: enable <strong>Format JSON first</strong> to compare minified or differently ordered JSON cleanly. Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to compare.</p>
+</div>

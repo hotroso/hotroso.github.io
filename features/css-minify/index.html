@@ -1,14 +1,7 @@
 <div class="card tool">
-    <div class="field">
-        <div class="field-head">
-            <label for="css-minify-input">CSS</label>
-            <span class="field-meta" data-count="input"></span>
-        </div>
-        <textarea id="css-minify-input" data-role="input" rows="12" spellcheck="false" placeholder=".button { color: #fff; padding: 10px 20px; }"></textarea>
-    </div>
-
     <div class="tool-actions">
         <button type="button" class="btn" data-action="minify">Minify CSS</button>
+        <button type="button" class="btn btn-outline" data-action="swap" title="Move result back to input">⇅ Swap</button>
         <span class="spacer"></span>
         <button type="button" class="btn btn-ghost" data-action="example">Try example</button>
         <button type="button" class="btn btn-ghost" data-action="clear">Clear</button>
@@ -16,13 +9,29 @@
 
     <p class="tool-error" data-role="error" role="alert" hidden></p>
 
-    <div class="field">
-        <div class="field-head">
-            <label for="css-minify-output">Result</label>
-            <span class="field-meta" data-count="output"></span>
-            <button type="button" class="btn btn-sm btn-outline" data-action="copy">📋 Copy</button>
+    <div class="tool-split">
+        <div class="field">
+            <div class="field-head">
+                <label for="css-minify-input">CSS</label>
+                <span class="field-meta" data-count="input"></span>
+                <span class="field-head-actions">
+                    <button type="button" class="btn btn-sm btn-outline" data-action="paste">📋 Paste</button>
+                </span>
+            </div>
+            <textarea id="css-minify-input" data-role="input" rows="14" spellcheck="false" placeholder=".button { color: #fff; padding: 10px 20px; }"></textarea>
         </div>
-        <textarea id="css-minify-output" data-role="output" rows="12" readonly spellcheck="false"></textarea>
+
+        <div class="field">
+            <div class="field-head">
+                <label for="css-minify-output">Result</label>
+                <span class="field-meta" data-count="output"></span>
+                <span class="field-head-actions">
+                    <button type="button" class="btn btn-sm btn-outline" data-action="copy">📋 Copy</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-action="download" data-download="minified.min.css">⬇️</button>
+                </span>
+            </div>
+            <textarea id="css-minify-output" data-role="output" rows="14" readonly spellcheck="false"></textarea>
+        </div>
     </div>
 
     <p class="tool-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to minify quickly.</p>

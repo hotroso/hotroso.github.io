@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Meta Tags -->
-    <title>Free Online Encoding Tools – Base64, URL &amp; JWT Decoder – DevTools</title>
-    <meta name="description" content="Encode, decode, and inspect Base64 (UTF-8 safe), URL percent-encoding, and JSON Web Tokens (JWT) directly in your browser.">
-    <meta name="keywords" content="base64 encode decode utf-8, url encode decode percent encoding query string, jwt decoder debugger encoder verifier json web token hs256 hs384 hs512 bearer">
+    <title>Free Online Encoding &amp; Crypto Tools – Base64, URL, JWT &amp; Hash – DevTools</title>
+    <meta name="description" content="Encode, decode, inspect, and hash with Base64, URL percent-encoding, JWT Decoder/Signer, and MD5/SHA/HMAC right in your browser.">
+    <meta name="keywords" content="base64 encode decode utf-8, url encode decode percent encoding query string, jwt decoder debugger encoder verifier json web token hs256 hs384 hs512 bearer, md5 sha1 sha256 sha384 sha512 hash hmac checksum digest generator">
     <meta name="author" content="Digital Solutions Support">
     <meta name="copyright" content="© 2026 Digital Solutions Support (hotroso.github.io). All rights reserved.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -16,23 +16,23 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hotroso.github.io/encode/">
-    <meta property="og:title" content="Free Online Encoding Tools – Base64, URL &amp; JWT Decoder – DevTools">
-    <meta property="og:description" content="Encode, decode, and inspect Base64 (UTF-8 safe), URL percent-encoding, and JSON Web Tokens (JWT) directly in your browser.">
+    <meta property="og:title" content="Free Online Encoding &amp; Crypto Tools – Base64, URL, JWT &amp; Hash – DevTools">
+    <meta property="og:description" content="Encode, decode, inspect, and hash with Base64, URL percent-encoding, JWT Decoder/Signer, and MD5/SHA/HMAC right in your browser.">
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://hotroso.github.io/encode/">
-    <meta name="twitter:title" content="Free Online Encoding Tools – Base64, URL &amp; JWT Decoder – DevTools">
-    <meta name="twitter:description" content="Encode, decode, and inspect Base64 (UTF-8 safe), URL percent-encoding, and JSON Web Tokens (JWT) directly in your browser.">
+    <meta name="twitter:title" content="Free Online Encoding &amp; Crypto Tools – Base64, URL, JWT &amp; Hash – DevTools">
+    <meta name="twitter:description" content="Encode, decode, inspect, and hash with Base64, URL percent-encoding, JWT Decoder/Signer, and MD5/SHA/HMAC right in your browser.">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      "name": "Free Online Encoding Tools – Base64, URL & JWT Decoder",
-      "description": "Encode, decode, and inspect Base64 (UTF-8 safe), URL percent-encoding, and JSON Web Tokens (JWT) directly in your browser.",
+      "name": "Free Online Encoding & Crypto Tools – Base64, URL, JWT & Hash",
+      "description": "Encode, decode, inspect, and hash with Base64, URL percent-encoding, JWT Decoder/Signer, and MD5/SHA/HMAC right in your browser.",
       "url": "https://hotroso.github.io/encode/",
       "hasPart": [
         {
@@ -52,6 +52,12 @@
           "name": "JWT Decoder & Signer",
           "url": "https://hotroso.github.io/encode/jwt/",
           "description": "Decode JSON Web Tokens (header & payload), inspect expiration claims, and verify or sign HS256/HS384/HS512 signatures locally in your browser."
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Hash & HMAC Generator",
+          "url": "https://hotroso.github.io/encode/hash/",
+          "description": "Compute MD5, SHA-1, SHA-256, SHA-384, SHA-512 digests and HMAC signatures in real time inside your browser."
         }
       ]
     }
@@ -88,6 +94,7 @@
             document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
             var sw = parseInt(localStorage.getItem('sidebar_width'), 10);
             if (sw >= 180 && sw <= 480) document.documentElement.style.setProperty('--sidebar-w', sw + 'px');
+            if (localStorage.getItem('sidebar_collapsed') === '1') document.documentElement.classList.add('sidebar-collapsed');
         } catch (e) { document.documentElement.dataset.theme = 'light'; }
     </script>
 
@@ -101,11 +108,15 @@
         <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <a class="brand" href="/">DevTools</a>
-                <p class="tagline">Free developer utilities</p>
+                <div class="sidebar-brand-wrap">
+                    <a class="brand" href="/">DevTools</a>
+                    <p class="tagline">Free developer utilities</p>
+                </div>
+                <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">«</button>
             </div>
             <div class="sidebar-search">
                 <input type="search" id="sidebar-search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+                <span class="sidebar-search-kbd" aria-hidden="true">Ctrl+K</span>
             </div>
             <nav class="sidebar-menu" id="sidebar-menu" aria-label="Tools">
 
@@ -136,6 +147,10 @@
                         <a class="menu-item" href="/encode/jwt/" data-feature="jwt" data-search="jwt decoder &amp; signer jwt jwt decoder debugger encoder verifier json web token hs256 hs384 hs512 bearer">
                             <span class="menu-icon" aria-hidden="true">🪪</span>
                             <span class="menu-label">JWT Decoder &amp; Signer</span>
+                        </a>
+                        <a class="menu-item" href="/encode/hash/" data-feature="hash" data-search="hash &amp; hmac generator hash md5 sha1 sha256 sha384 sha512 hash hmac checksum digest generator">
+                            <span class="menu-icon" aria-hidden="true">#️⃣</span>
+                            <span class="menu-label">Hash &amp; HMAC Generator</span>
                         </a>
                     </div>
                 </div>
@@ -187,6 +202,10 @@
                             <span class="menu-icon" aria-hidden="true">💅</span>
                             <span class="menu-label">CSS Beautify</span>
                         </a>
+                        <a class="menu-item" href="/format/diff/" data-feature="diff" data-search="diff checker diff diff checker compare text json code side by side patch">
+                            <span class="menu-icon" aria-hidden="true">🔍</span>
+                            <span class="menu-label">Diff Checker</span>
+                        </a>
                     </div>
                 </div>
                 <div class="menu-group" data-group="utility">
@@ -200,6 +219,18 @@
                             <span class="menu-icon" aria-hidden="true">🎲</span>
                             <span class="menu-label">Random Generator</span>
                         </a>
+                        <a class="menu-item" href="/utilities/timestamp/" data-feature="timestamp" data-search="timestamp converter timestamp unix timestamp epoch converter date iso 8601 utc milliseconds">
+                            <span class="menu-icon" aria-hidden="true">⏱️</span>
+                            <span class="menu-label">Timestamp Converter</span>
+                        </a>
+                        <a class="menu-item" href="/utilities/regex/" data-feature="regex" data-search="regex tester regex regex tester regular expression debugger match replace pattern">
+                            <span class="menu-icon" aria-hidden="true">🧪</span>
+                            <span class="menu-label">Regex Tester</span>
+                        </a>
+                        <a class="menu-item" href="/utilities/cron/" data-feature="cron" data-search="cron explainer cron cron expression parser explainer schedule crontab next run">
+                            <span class="menu-icon" aria-hidden="true">🗓️</span>
+                            <span class="menu-label">Cron Explainer</span>
+                        </a>
                     </div>
                 </div>
                 <p class="menu-empty" hidden>No matching tools found</p>
@@ -212,6 +243,7 @@
         <main class="main-content">
             <header class="header">
                 <button class="menu-toggle" id="menu-toggle" type="button" onclick="toggleSidebar()" aria-label="Open tools menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <button class="sidebar-expand-btn" id="sidebar-expand-btn" type="button" aria-label="Expand sidebar" title="Expand sidebar">»</button>
                 <h1 id="page-title">Encoding</h1>
                 <div class="header-actions">
                     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
@@ -225,7 +257,7 @@
                         <span class="sep" aria-hidden="true">/</span>
                         <span aria-current="page">Encoding</span>
                     </nav>
-                    <p class="lead">Encode, decode, and inspect Base64 (UTF-8 safe), URL percent-encoding, and JSON Web Tokens (JWT) directly in your browser.</p>
+                    <p class="lead">Encode, decode, inspect, and hash with Base64, URL percent-encoding, JWT Decoder/Signer, and MD5/SHA/HMAC right in your browser.</p>
                     <div class="features-grid" style="margin-top: 20px;">
                         <a class="feature-card" href="/encode/base64/">
                             <span class="icon" aria-hidden="true">🔐</span>
@@ -241,6 +273,11 @@
                             <span class="icon" aria-hidden="true">🪪</span>
                             <h3>JWT Decoder &amp; Signer</h3>
                             <p>Decode JSON Web Tokens (header &amp; payload), inspect expiration claims, and verify or sign HS256/HS384/HS512 signatures locally in your browser.</p>
+                        </a>
+                        <a class="feature-card" href="/encode/hash/">
+                            <span class="icon" aria-hidden="true">#️⃣</span>
+                            <h3>Hash &amp; HMAC Generator</h3>
+                            <p>Compute MD5, SHA-1, SHA-256, SHA-384, SHA-512 digests and HMAC signatures in real time inside your browser.</p>
                         </a>
                     </div>
                     <footer class="site-footer">
