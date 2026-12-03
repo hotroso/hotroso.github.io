@@ -19,22 +19,49 @@
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    /** Ước lượng byte giống thư viện qrcode.js (encodeURI + BOM nếu có multi-byte) */
+    const utf8Encoder = new TextEncoder();
+
+    /** Đếm chính xác số byte UTF-8 */
     function estimateBytes(text) {
-        // Giống logic s() trong qrcode.min.js
-        const encoded = encodeURI(text).toString().replace(/%[0-9a-fA-F]{2}/g, 'a');
-        return encoded.length + (encoded.length !== text.length ? 3 : 0);
+        return utf8Encoder.encode(String(text || '')).length;
     }
 
-    /** Map mức EC sang hằng số của thư viện */
+    /** Map mức EC sang hằng số của Nayuki qrcodegen */
     function toCorrectLevel(level) {
+        const Ecc = qrcodegen.QrCode.Ecc;
         const map = {
-            L: QRCode.CorrectLevel.L,
-            M: QRCode.CorrectLevel.M,
-            Q: QRCode.CorrectLevel.Q,
-            H: QRCode.CorrectLevel.H
+            L: Ecc.LOW,
+            M: Ecc.MEDIUM,
+            Q: Ecc.QUARTILE,
+            H: Ecc.HIGH
         };
-        return map[level] ?? QRCode.CorrectLevel.M;
+        return map[level] ?? Ecc.MEDIUM;
+    }
+
+    /** Vẽ QR sắc nét bằng module nguyên + viền trắng (quiet zone) chuẩn ISO */
+    function drawQrToCanvas(qr, targetSize = 400, border = 4) {
+        const totalModules = qr.size + border * 2;
+        const scale = Math.max(4, Math.ceil(targetSize / totalModules));
+        const px = totalModules * scale;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = px;
+        canvas.height = px;
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', 'Generated QR code');
+
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, px, px);
+        ctx.fillStyle = '#000000';
+        for (let y = 0; y < qr.size; y++) {
+            for (let x = 0; x < qr.size; x++) {
+                if (qr.getModule(x, y)) {
+                    ctx.fillRect((x + border) * scale, (y + border) * scale, scale, scale);
+                }
+            }
+        }
+        return canvas;
     }
 
     Tools.register('qr-generator', {
@@ -52,7 +79,6 @@
             const pagination = root.querySelector('#scan-pagination');
             let currentPage = 1;
             let active = true;
-            let lastQrInstance = null;
 
             const setError = (msg) => {
                 errorEl.textContent = msg || '';
@@ -65,31 +91,19 @@
                 countEl.textContent = text.length.toLocaleString('en-US');
                 if (byteEl) {
                     const bytes = estimateBytes(text);
-                    byteEl.textContent = '~' + bytes.toLocaleString('en-US') + ' byte';
+                    byteEl.textContent = '~' + bytes.toLocaleString('en-US') + ' bytes';
                 }
             };
 
             /**
-             * Tạo QR với mức EC chỉ định.
-             * Trả về true nếu thành công.
-             * Ném lỗi nếu thư viện báo quá dài / overflow.
+             * Tạo QR với mức EC chỉ định bằng Nayuki qrcodegen.
+             * Hỗ trợ đầy đủ UTF-8 (tiếng Việt, emoji) và mọi độ dài 1..2953 byte.
              */
             function tryRender(text, level) {
-                // Xóa hoàn toàn nội dung cũ + instance cũ
-                if (lastQrInstance && typeof lastQrInstance.clear === 'function') {
-                    try { lastQrInstance.clear(); } catch (_) { /* ignore */ }
-                }
+                const qr = qrcodegen.QrCode.encodeText(text, toCorrectLevel(level));
+                const canvas = drawQrToCanvas(qr, 400, 4);
                 qrBox.innerHTML = '';
-                lastQrInstance = null;
-
-                lastQrInstance = new QRCode(qrBox, {
-                    text,
-                    width: 400,
-                    height: 400,
-                    colorDark: '#000000',
-                    colorLight: '#ffffff',
-                    correctLevel: toCorrectLevel(level)
-                });
+                qrBox.appendChild(canvas);
                 qrBox.hidden = false;
                 downloadBtn.hidden = false;
                 return true;
@@ -98,11 +112,10 @@
             /**
              * Thử mức EC được chọn trước.
              * Nếu thất bại vì "quá dài", tự hạ dần mức EC (H→Q→M→L)
-             * để vẫn tạo được QR thay vì báo lỗi ngay với text ngắn.
+             * để vẫn tạo được QR thay vì báo lỗi ngay.
              */
             function renderWithFallback(text, preferredLevel) {
                 const order = ['H', 'Q', 'M', 'L'];
-                // Bắt đầu từ mức người dùng chọn, rồi hạ dần
                 const startIdx = order.indexOf(preferredLevel);
                 const tryOrder = startIdx >= 0
                     ? order.slice(startIdx)
@@ -112,27 +125,20 @@
                 for (const level of tryOrder) {
                     try {
                         tryRender(text, level);
-                        // Nếu phải hạ mức so với lựa chọn ban đầu → thông báo nhẹ
                         if (level !== preferredLevel) {
                             setError(`Content is a bit long for level ${preferredLevel}; switched to ${level} so the QR could be generated.`);
                         }
                         return level;
                     } catch (e) {
                         lastError = e;
-                        // Chỉ retry nếu là lỗi dung lượng
                         const msg = (e && e.message) ? String(e.message) : '';
-                        const isCapacity =
-                            /too long data|code length overflow|data length/i.test(msg) ||
-                            /quá dài|overflow/i.test(msg);
+                        const isCapacity = /data too long|too long data|code length overflow|data length/i.test(msg);
                         if (!isCapacity) {
-                            // Lỗi khác (lib chưa load, DOM, …) → dừng ngay
                             throw e;
                         }
-                        // tiếp tục thử mức thấp hơn
                     }
                 }
-                // Hết mức vẫn không được
-                throw lastError || new Error('Too long data');
+                throw lastError || new Error('Data too long');
             }
 
             function generate() {
@@ -144,7 +150,7 @@
                     return;
                 }
 
-                if (typeof QRCode === 'undefined') {
+                if (typeof qrcodegen === 'undefined' || !qrcodegen.QrCode) {
                     setError('QR library is not ready yet. Please reload the page.');
                     return;
                 }
@@ -166,8 +172,8 @@
                     qrBox.hidden = true;
                     downloadBtn.hidden = true;
                     const msg = (e && e.message) ? String(e.message) : '';
-                    if (/too long data|code length overflow/i.test(msg)) {
-                        setError('Content is too long for a QR code (even at the lowest error level). Please shorten it and try again.');
+                    if (/data too long|too long data|code length overflow/i.test(msg)) {
+                        setError('Content is too long for a QR code (max 2,953 bytes even at Level L). Please shorten it and try again.');
                     } else {
                         console.warn('QR generate error:', e);
                         setError('Could not generate QR code. Try again or shorten the content.');
@@ -294,10 +300,6 @@
                 input.value = '';
                 updateCount();
                 setError('');
-                if (lastQrInstance && typeof lastQrInstance.clear === 'function') {
-                    try { lastQrInstance.clear(); } catch (_) {}
-                }
-                lastQrInstance = null;
                 qrBox.innerHTML = '';
                 qrBox.hidden = true;
                 downloadBtn.hidden = true;
@@ -321,7 +323,6 @@
                 active = false;
                 document.removeEventListener('auth:login', onLogin);
                 document.removeEventListener('auth:logout', onLogout);
-                lastQrInstance = null;
             };
         }
     });

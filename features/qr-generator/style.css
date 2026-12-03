@@ -13,8 +13,9 @@
 
 #qr-code img,
 #qr-code canvas {
-    max-width: 100%;
+    max-width: min(400px, 100%);
     height: auto;
+    image-rendering: pixelated;
 }
 
 #qr-scan-list { margin-top: 16px; }
