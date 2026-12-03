@@ -42,10 +42,7 @@ const THEME_INIT_SCRIPT = `<script>
     </script>`;
 
 function renderSidebar(activeId) {
-    let html = `                <div class="menu-group" data-group="recent" hidden>
-                    <div class="menu-group-title">Recent</div>
-                    <div class="menu-group-items"></div>
-                </div>`;
+    let html = '';
 
     for (const g of groups) {
         const items = features.filter(f => f.group === g.id);

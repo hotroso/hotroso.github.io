@@ -11,8 +11,8 @@
       "id": "encode",
       "name": "Encoding",
       "path": "/encode/",
-      "title": "Free Online Encoding Tools – Base64 & URL Encode/Decode",
-      "desc": "Encode and decode Base64 (UTF-8 safe) and URL percent-encoding directly in your browser with zero server uploads."
+      "title": "Free Online Encoding Tools – Base64, URL & JWT Decoder",
+      "desc": "Encode, decode, and inspect Base64 (UTF-8 safe), URL percent-encoding, and JSON Web Tokens (JWT) directly in your browser."
     },
     {
       "id": "escape",
@@ -88,6 +88,19 @@
       "keywords": "url encode decode percent encoding query string",
       "html": "features/url/index.html",
       "js": "features/url/script.js"
+    },
+    {
+      "id": "jwt",
+      "group": "encode",
+      "path": "/encode/jwt/",
+      "name": "JWT Decoder & Signer",
+      "icon": "🪪",
+      "title": "JWT Decoder, Inspector & HMAC Signer Online",
+      "desc": "Decode JSON Web Tokens (header & payload), inspect expiration claims, and verify or sign HS256/HS384/HS512 signatures locally in your browser.",
+      "keywords": "jwt decoder debugger encoder verifier json web token hs256 hs384 hs512 bearer",
+      "html": "features/jwt/index.html",
+      "css": "features/jwt/style.css",
+      "js": "features/jwt/script.js"
     },
     {
       "id": "escape-java",

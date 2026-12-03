@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Meta Tags -->
-    <title>Free Online Encoding Tools – Base64 &amp; URL Encode/Decode – DevTools</title>
-    <meta name="description" content="Encode and decode Base64 (UTF-8 safe) and URL percent-encoding directly in your browser with zero server uploads.">
-    <meta name="keywords" content="base64 encode decode utf-8, url encode decode percent encoding query string">
+    <title>Free Online Encoding Tools – Base64, URL &amp; JWT Decoder – DevTools</title>
+    <meta name="description" content="Encode, decode, and inspect Base64 (UTF-8 safe), URL percent-encoding, and JSON Web Tokens (JWT) directly in your browser.">
+    <meta name="keywords" content="base64 encode decode utf-8, url encode decode percent encoding query string, jwt decoder debugger encoder verifier json web token hs256 hs384 hs512 bearer">
     <meta name="author" content="Digital Solutions Support">
     <meta name="copyright" content="© 2026 Digital Solutions Support (hotroso.github.io). All rights reserved.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -16,23 +16,23 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hotroso.github.io/encode/">
-    <meta property="og:title" content="Free Online Encoding Tools – Base64 &amp; URL Encode/Decode – DevTools">
-    <meta property="og:description" content="Encode and decode Base64 (UTF-8 safe) and URL percent-encoding directly in your browser with zero server uploads.">
+    <meta property="og:title" content="Free Online Encoding Tools – Base64, URL &amp; JWT Decoder – DevTools">
+    <meta property="og:description" content="Encode, decode, and inspect Base64 (UTF-8 safe), URL percent-encoding, and JSON Web Tokens (JWT) directly in your browser.">
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://hotroso.github.io/encode/">
-    <meta name="twitter:title" content="Free Online Encoding Tools – Base64 &amp; URL Encode/Decode – DevTools">
-    <meta name="twitter:description" content="Encode and decode Base64 (UTF-8 safe) and URL percent-encoding directly in your browser with zero server uploads.">
+    <meta name="twitter:title" content="Free Online Encoding Tools – Base64, URL &amp; JWT Decoder – DevTools">
+    <meta name="twitter:description" content="Encode, decode, and inspect Base64 (UTF-8 safe), URL percent-encoding, and JSON Web Tokens (JWT) directly in your browser.">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      "name": "Free Online Encoding Tools – Base64 & URL Encode/Decode",
-      "description": "Encode and decode Base64 (UTF-8 safe) and URL percent-encoding directly in your browser with zero server uploads.",
+      "name": "Free Online Encoding Tools – Base64, URL & JWT Decoder",
+      "description": "Encode, decode, and inspect Base64 (UTF-8 safe), URL percent-encoding, and JSON Web Tokens (JWT) directly in your browser.",
       "url": "https://hotroso.github.io/encode/",
       "hasPart": [
         {
@@ -46,6 +46,12 @@
           "name": "URL Encode/Decode",
           "url": "https://hotroso.github.io/encode/url/",
           "description": "Encode and decode URL components, query strings, and parameters safely."
+        },
+        {
+          "@type": "WebApplication",
+          "name": "JWT Decoder & Signer",
+          "url": "https://hotroso.github.io/encode/jwt/",
+          "description": "Decode JSON Web Tokens (header & payload), inspect expiration claims, and verify or sign HS256/HS384/HS512 signatures locally in your browser."
         }
       ]
     }
@@ -101,10 +107,7 @@
                 <input type="search" id="sidebar-search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
             </div>
             <nav class="sidebar-menu" id="sidebar-menu" aria-label="Tools">
-                <div class="menu-group" data-group="recent" hidden>
-                    <div class="menu-group-title">Recent</div>
-                    <div class="menu-group-items"></div>
-                </div>
+
                 <div class="menu-group" data-group="qr">
                     <div class="menu-group-title"><a href="/qr/">QR Code</a></div>
                     <div class="menu-group-items">
@@ -128,6 +131,10 @@
                         <a class="menu-item" href="/encode/url/" data-feature="url" data-search="url encode/decode url url encode decode percent encoding query string">
                             <span class="menu-icon" aria-hidden="true">🔗</span>
                             <span class="menu-label">URL Encode/Decode</span>
+                        </a>
+                        <a class="menu-item" href="/encode/jwt/" data-feature="jwt" data-search="jwt decoder &amp; signer jwt jwt decoder debugger encoder verifier json web token hs256 hs384 hs512 bearer">
+                            <span class="menu-icon" aria-hidden="true">🪪</span>
+                            <span class="menu-label">JWT Decoder &amp; Signer</span>
                         </a>
                     </div>
                 </div>
@@ -216,7 +223,7 @@
                         <span class="sep" aria-hidden="true">/</span>
                         <span aria-current="page">Encoding</span>
                     </nav>
-                    <p class="lead">Encode and decode Base64 (UTF-8 safe) and URL percent-encoding directly in your browser with zero server uploads.</p>
+                    <p class="lead">Encode, decode, and inspect Base64 (UTF-8 safe), URL percent-encoding, and JSON Web Tokens (JWT) directly in your browser.</p>
                     <div class="features-grid" style="margin-top: 20px;">
                         <a class="feature-card" href="/encode/base64/">
                             <span class="icon" aria-hidden="true">🔐</span>
@@ -227,6 +234,11 @@
                             <span class="icon" aria-hidden="true">🔗</span>
                             <h3>URL Encode/Decode</h3>
                             <p>Encode and decode URL components, query strings, and parameters safely.</p>
+                        </a>
+                        <a class="feature-card" href="/encode/jwt/">
+                            <span class="icon" aria-hidden="true">🪪</span>
+                            <h3>JWT Decoder &amp; Signer</h3>
+                            <p>Decode JSON Web Tokens (header &amp; payload), inspect expiration claims, and verify or sign HS256/HS384/HS512 signatures locally in your browser.</p>
                         </a>
                     </div>
                     <footer class="site-footer">

@@ -1,0 +1,64 @@
+<div class="card tool jwt-tool">
+    <div class="field">
+        <div class="field-head">
+            <label for="jwt-token">Encoded JWT</label>
+            <span class="field-meta" id="jwt-token-meta">0 chars</span>
+            <button type="button" class="btn btn-sm btn-outline" id="jwt-copy-token">📋 Copy</button>
+        </div>
+        <textarea id="jwt-token" rows="4" spellcheck="false" placeholder="Paste a JWT here (xxxxx.yyyyy.zzzzz) — or edit Header/Payload below and click Sign &amp; Generate…"></textarea>
+    </div>
+
+    <div class="jwt-status-bar" id="jwt-status-bar" hidden>
+        <span class="jwt-badge" id="jwt-alg-badge"></span>
+        <span class="jwt-badge" id="jwt-exp-badge" hidden></span>
+        <span class="jwt-badge" id="jwt-sig-badge" hidden></span>
+    </div>
+
+    <div class="tool-actions">
+        <button type="button" class="btn" id="jwt-decode-btn">Decode JWT</button>
+        <button type="button" class="btn btn-outline" id="jwt-sign-btn">Sign &amp; Generate</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" id="jwt-example-btn">Try example</button>
+        <button type="button" class="btn btn-ghost" id="jwt-clear-btn">Clear</button>
+    </div>
+
+    <p class="tool-error" id="jwt-error" role="alert" hidden></p>
+
+    <div class="jwt-grid">
+        <div class="field">
+            <div class="field-head">
+                <label for="jwt-header" class="jwt-label-header">Header (JSON)</label>
+                <button type="button" class="btn btn-sm btn-outline" id="jwt-copy-header">📋 Copy</button>
+            </div>
+            <textarea id="jwt-header" rows="7" spellcheck="false" placeholder='{"alg": "HS256", "typ": "JWT"}'></textarea>
+        </div>
+
+        <div class="field">
+            <div class="field-head">
+                <label for="jwt-payload" class="jwt-label-payload">Payload (JSON)</label>
+                <button type="button" class="btn btn-sm btn-outline" id="jwt-copy-payload">📋 Copy</button>
+            </div>
+            <textarea id="jwt-payload" rows="7" spellcheck="false" placeholder='{"sub": "1234567890", "name": "John Doe", "iat": 1700000000}'></textarea>
+        </div>
+    </div>
+
+    <div class="jwt-verify-box">
+        <div class="field">
+            <div class="field-head">
+                <label for="jwt-secret" class="jwt-label-sig">Verify / Sign Secret (HMAC HS256 / HS384 / HS512)</label>
+                <label class="jwt-checkbox">
+                    <input type="checkbox" id="jwt-secret-b64">
+                    <span>Secret is Base64 encoded</span>
+                </label>
+            </div>
+            <input type="text" id="jwt-secret" class="jwt-input" autocomplete="off" spellcheck="false" placeholder="Enter your HMAC secret to verify or sign the token…">
+        </div>
+    </div>
+
+    <div class="jwt-claims" id="jwt-claims" hidden>
+        <h3 class="jwt-claims-title">Registered Claims</h3>
+        <dl class="jwt-claims-list" id="jwt-claims-list"></dl>
+    </div>
+
+    <p class="tool-hint">All decoding, HMAC verification, and signing run 100% in your browser via Web Crypto API — tokens and secrets never leave your device. Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to decode or sign quickly.</p>
+</div>
