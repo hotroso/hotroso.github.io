@@ -28,7 +28,7 @@
     const sidebarEl = document.getElementById('sidebar');
     if (resizer && sidebarEl) {
         const SIDEBAR_KEY = 'sidebar_width';
-        const DEFAULT_W = 240;
+        const DEFAULT_W = 310;
         const MIN_W = 180;
         const MAX_W = 480;
 

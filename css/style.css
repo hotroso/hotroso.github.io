@@ -32,7 +32,7 @@
     --sidebar-accent: #2563eb;
     --sidebar-border: #e2e8f0;
     --sidebar-input-bg: #f8fafc;
-    --sidebar-w: 240px;
+    --sidebar-w: 310px;
 
     --radius: 12px;
     --radius-sm: 8px;
@@ -209,7 +209,7 @@ select:focus-visible {
 /* ── Sidebar ───────────────────────────────────────────────────────────── */
 .sidebar {
     position: relative;
-    width: var(--sidebar-w, 240px);
+    width: var(--sidebar-w, 310px);
     min-width: 180px;
     max-width: 480px;
     flex-shrink: 0;
