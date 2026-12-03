@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Meta Tags -->
-    <title>DevTools – Free Online Developer Tools</title>
-    <meta name="description" content="Free online developer tools: QR code generator, Base64, URL encode/decode, JSON formatter, JS/CSS minify &amp; beautify, escape tools, text formatter, and random generators. Fast, private, no install.">
-    <meta name="keywords" content="qr code generator, base64 encode decode, url encode, json formatter, js minify, css minify, escape html, escape java, random password, uuid generator, developer tools, online tools free">
+    <title>Free Online QR Code Generator &amp; Developer Tools – DevTools</title>
+    <meta name="description" content="Generate QR codes from text or URLs and download as high-quality PNG images. Free, private, client-side developer utilities.">
+    <meta name="keywords" content="qr code generator, create qr code free online, developer tools, base64, json formatter, escape tools">
     <meta name="author" content="Digital Solutions Support">
     <meta name="copyright" content="© 2026 Digital Solutions Support (hotroso.github.io). All rights reserved.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -16,23 +16,23 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hotroso.github.io/">
-    <meta property="og:title" content="DevTools – Free Online Developer Tools">
-    <meta property="og:description" content="Free online developer tools: QR code generator, Base64, URL encode/decode, JSON formatter, JS/CSS minify &amp; beautify, escape tools, text formatter, and random generators. Fast, private, no install.">
+    <meta property="og:title" content="Free Online QR Code Generator &amp; Developer Tools – DevTools">
+    <meta property="og:description" content="Generate QR codes from text or URLs and download as high-quality PNG images. Free, private, client-side developer utilities.">
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://hotroso.github.io/">
-    <meta name="twitter:title" content="DevTools – Free Online Developer Tools">
-    <meta name="twitter:description" content="Free online developer tools: QR code generator, Base64, URL encode/decode, JSON formatter, JS/CSS minify &amp; beautify, escape tools, text formatter, and random generators. Fast, private, no install.">
+    <meta name="twitter:title" content="Free Online QR Code Generator &amp; Developer Tools – DevTools">
+    <meta name="twitter:description" content="Generate QR codes from text or URLs and download as high-quality PNG images. Free, private, client-side developer utilities.">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "DevTools – Free Online Developer Tools",
-      "description": "Free online developer tools: QR code generator, Base64, URL encode/decode, JSON formatter, JS/CSS minify & beautify, escape tools, text formatter, random generators.",
+      "name": "DevTools – Free Online QR Code Generator & Developer Tools",
+      "description": "Generate QR codes from text or URLs and download as high-quality PNG images. Free, private, client-side developer utilities.",
       "url": "https://hotroso.github.io",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
@@ -42,7 +42,7 @@
         "priceCurrency": "USD"
       },
       "featureList": [
-        "QR Generator – Generate QR codes from text or URLs and download as high-quality PNG images.",
+        "QR Generator – Generate QR codes from text or URLs and download as high-quality PNG images. Free, private, client-side developer utilities.",
         "QR Files – Scan a sequence of QR codes with your camera to reconstruct and download files.",
         "Base64 Encode/Decode – Encode and decode Base64 with full UTF-8 support, including emoji and international text.",
         "URL Encode/Decode – Encode and decode URL components, query strings, and parameters safely.",
@@ -101,18 +101,10 @@
         },
         {
           "@type": "Question",
-          "name": "Does it work on mobile?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. DevTools is fully responsive and works smoothly on desktop, tablet, and mobile."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Can I generate QR codes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Use the QR Code Generator to create free QR codes and QR Files to receive files by scanning QR sequences with your camera."
+            "text": "Yes. Create unlimited free QR codes right on the home page and download as PNG, or use QR Files to receive files via camera."
           }
         }
       ]
@@ -135,17 +127,9 @@
     <meta name="msapplication-TileColor" content="#3b82f6">
 
     <link rel="stylesheet" href="/css/style.css">
-    <script>
-        (function () {
-            var h = (location.hash || '').slice(1);
-            if (!h) return;
-            var map = {"qr-generator":"/qr/generator/","qr-files":"/qr/files/","base64":"/encode/base64/","base64-encode":"/encode/base64/","base64-decode":"/encode/base64/","url":"/encode/url/","url-encode":"/encode/url/","url-decode":"/encode/url/","escape-java":"/escape/java/","escape-html":"/escape/html/","escape-xml":"/escape/xml/","escape-sql":"/escape/sql/","escape-csv":"/escape/csv/","json-formatter":"/format/json/","js-minify":"/format/js-minify/","js-beautify":"/format/js-beautify/","css-minify":"/format/css-minify/","css-beautify":"/format/css-beautify/","text-formatter":"/utilities/text-formatter/","random-generator":"/utilities/random-generator/"};
-            var target = map[decodeURIComponent(h)];
-            if (target) location.replace(target);
-        })();
-    </script>
+    <link rel="stylesheet" href="/features/qr-generator/style.css">
 </head>
-<body>
+<body data-tool="qr-generator" data-tool-name="QR Generator">
     <div class="container">
         <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
         <aside class="sidebar" id="sidebar">
@@ -157,10 +141,6 @@
                 <input type="search" id="sidebar-search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
             </div>
             <nav class="sidebar-menu" id="sidebar-menu" aria-label="Tools">
-                <a class="menu-item active" href="/" data-feature="home" data-search="home" aria-current="page">
-                    <span class="menu-icon" aria-hidden="true">🏠</span>
-                    <span class="menu-label">Home</span>
-                </a>
                 <div class="menu-group" data-group="recent" hidden>
                     <div class="menu-group-title">Recent</div>
                     <div class="menu-group-items"></div>
@@ -168,7 +148,7 @@
                 <div class="menu-group" data-group="qr">
                     <div class="menu-group-title"><a href="/qr/">QR Code</a></div>
                     <div class="menu-group-items">
-                        <a class="menu-item" href="/qr/generator/" data-feature="qr-generator" data-search="qr generator qr-generator qr code generator create free online">
+                        <a class="menu-item active" href="/" data-feature="qr-generator" data-search="qr generator qr-generator qr code generator, create qr code free online, developer tools, base64, json formatter, escape tools" aria-current="page">
                             <span class="menu-icon" aria-hidden="true">📱</span>
                             <span class="menu-label">QR Generator</span>
                         </a>
@@ -263,139 +243,55 @@
         <main class="main-content">
             <header class="header">
                 <button class="menu-toggle" id="menu-toggle" type="button" onclick="toggleSidebar()" aria-label="Open tools menu" aria-controls="sidebar" aria-expanded="false">☰</button>
-                <h2 id="page-title">Home</h2>
+                <h1 id="page-title">QR Generator</h1>
                 <div class="header-actions">
                     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
                 </div>
             </header>
 
             <div class="content" id="content">
-                <section class="welcome-section">
-                    <div class="hero">
-                        <h1>Free Online Developer Tools</h1>
-                        <p class="lead">16 fast, private, browser-based utilities for everyday coding — QR codes, encoding, formatting, escape tools, and more. Zero install, zero server uploads.</p>
-                    </div>
+                <section class="feature-section" id="tool-root" data-tool="qr-generator">
+                    <p class="tool-desc">Generate QR codes from text or URLs and download as high-quality PNG images. Free, private, client-side developer utilities.</p>
+<div class="card tool">
+    <form id="qr-generation-form" novalidate>
+        <div class="field">
+            <div class="field-head">
+                <label for="qr-content">QR content</label>
+                <span class="field-meta"><span id="countchars">0</span> chars · <span id="byte-estimate">~0 bytes</span></span>
+            </div>
+            <textarea id="qr-content" rows="6" placeholder="Enter text, a URL, or any data to encode as a QR code…" autocomplete="off"></textarea>
+        </div>
+        <div class="field field-inline">
+            <label for="qr-ec-level">Error correction</label>
+            <select id="qr-ec-level" title="Higher levels make denser codes with lower capacity, but they remain readable when damaged">
+                <option value="L">L – Low (~7%, highest capacity)</option>
+                <option value="M" selected>M – Medium (~15%, recommended)</option>
+                <option value="Q">Q – Quartile (~25%)</option>
+                <option value="H">H – High (~30%, lowest capacity)</option>
+            </select>
+        </div>
+        <div class="tool-actions">
+            <button type="submit" class="btn">Generate QR Code</button>
+            <button type="button" class="btn btn-outline" id="qr-download" hidden>⬇️ Download PNG</button>
+            <span class="spacer"></span>
+            <button type="button" class="btn btn-ghost" id="qr-example">Try example</button>
+            <button type="button" class="btn btn-ghost" id="qr-clear">Clear</button>
+        </div>
+        <p class="tool-error" id="qr-error" role="alert" hidden></p>
+    </form>
+    <div id="qr-code" aria-live="polite" hidden></div>
+    <p class="tool-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to generate quickly. Keep content under ~800–1,000 characters (depending on error level) for easy scanning. Level M is best for most cases.</p>
+</div>
 
-                    <div class="home-groups">
-                        <section class="home-group">
-                            <h2 class="home-group-title"><a href="/qr/">QR Code</a></h2>
-                            <div class="features-grid">
-                            <a class="feature-card" href="/qr/generator/">
-                                <span class="icon" aria-hidden="true">📱</span>
-                                <h3>QR Generator</h3>
-                                <p>Generate QR codes from text or URLs and download as high-quality PNG images.</p>
-                            </a>
-                            <a class="feature-card" href="/qr/files/">
-                                <span class="icon" aria-hidden="true">📁</span>
-                                <h3>QR Files</h3>
-                                <p>Scan a sequence of QR codes with your camera to reconstruct and download files.</p>
-                            </a>
-                            </div>
-                        </section>
-                        <section class="home-group">
-                            <h2 class="home-group-title"><a href="/encode/">Encoding</a></h2>
-                            <div class="features-grid">
-                            <a class="feature-card" href="/encode/base64/">
-                                <span class="icon" aria-hidden="true">🔐</span>
-                                <h3>Base64 Encode/Decode</h3>
-                                <p>Encode and decode Base64 with full UTF-8 support, including emoji and international text.</p>
-                            </a>
-                            <a class="feature-card" href="/encode/url/">
-                                <span class="icon" aria-hidden="true">🔗</span>
-                                <h3>URL Encode/Decode</h3>
-                                <p>Encode and decode URL components, query strings, and parameters safely.</p>
-                            </a>
-                            </div>
-                        </section>
-                        <section class="home-group">
-                            <h2 class="home-group-title"><a href="/escape/">Escape</a></h2>
-                            <div class="features-grid">
-                            <a class="feature-card" href="/escape/java/">
-                                <span class="icon" aria-hidden="true">☕</span>
-                                <h3>Escape Java</h3>
-                                <p>Escape and unescape Java/JavaScript strings: quotes, newlines, and Unicode characters.</p>
-                            </a>
-                            <a class="feature-card" href="/escape/html/">
-                                <span class="icon" aria-hidden="true">🌐</span>
-                                <h3>Escape HTML</h3>
-                                <p>Convert special characters to HTML entities (&lt; &gt; &amp; &quot; ') and back.</p>
-                            </a>
-                            <a class="feature-card" href="/escape/xml/">
-                                <span class="icon" aria-hidden="true">📄</span>
-                                <h3>Escape XML</h3>
-                                <p>Escape and unescape special characters used in XML documents.</p>
-                            </a>
-                            <a class="feature-card" href="/escape/sql/">
-                                <span class="icon" aria-hidden="true">🗄️</span>
-                                <h3>Escape SQL</h3>
-                                <p>Double single quotes for SQL string literals. Prefer parameterized queries in production code.</p>
-                            </a>
-                            <a class="feature-card" href="/escape/csv/">
-                                <span class="icon" aria-hidden="true">📊</span>
-                                <h3>Escape CSV</h3>
-                                <p>Wrap values containing commas, quotes, or newlines according to CSV rules, and reverse the process.</p>
-                            </a>
-                            </div>
-                        </section>
-                        <section class="home-group">
-                            <h2 class="home-group-title"><a href="/format/">Format &amp; Minify</a></h2>
-                            <div class="features-grid">
-                            <a class="feature-card" href="/format/json/">
-                                <span class="icon" aria-hidden="true">📋</span>
-                                <h3>JSON Formatter</h3>
-                                <p>Pretty-print, minify, validate, escape, and unescape JSON with clear error messages.</p>
-                            </a>
-                            <a class="feature-card" href="/format/js-minify/">
-                                <span class="icon" aria-hidden="true">📦</span>
-                                <h3>JS Minify</h3>
-                                <p>Minify JavaScript using Terser to reduce file size for production.</p>
-                            </a>
-                            <a class="feature-card" href="/format/js-beautify/">
-                                <span class="icon" aria-hidden="true">✨</span>
-                                <h3>JS Beautify</h3>
-                                <p>Beautify and re-indent JavaScript code for better readability.</p>
-                            </a>
-                            <a class="feature-card" href="/format/css-minify/">
-                                <span class="icon" aria-hidden="true">🎨</span>
-                                <h3>CSS Minify</h3>
-                                <p>Minify CSS with CSSO to reduce stylesheet size.</p>
-                            </a>
-                            <a class="feature-card" href="/format/css-beautify/">
-                                <span class="icon" aria-hidden="true">💅</span>
-                                <h3>CSS Beautify</h3>
-                                <p>Beautify and re-indent CSS for easier reading and editing.</p>
-                            </a>
-                            </div>
-                        </section>
-                        <section class="home-group">
-                            <h2 class="home-group-title"><a href="/utilities/">Utilities</a></h2>
-                            <div class="features-grid">
-                            <a class="feature-card" href="/utilities/text-formatter/">
-                                <span class="icon" aria-hidden="true">✏️</span>
-                                <h3>Text Formatter</h3>
-                                <p>Capitalize, swap case, extract initials, and word-wrap text by line length.</p>
-                            </a>
-                            <a class="feature-card" href="/utilities/random-generator/">
-                                <span class="icon" aria-hidden="true">🎲</span>
-                                <h3>Random Generator</h3>
-                                <p>Generate secure passwords, UUIDs, and random alphanumeric or hex strings using the browser crypto API.</p>
-                            </a>
-                            </div>
-                        </section>
-                    </div>
-
-                    <div class="seo-content">
-                        <h2>Why DevTools?</h2>
-                        <ul class="benefits">
-                            <li><strong>100% Free</strong> — No limits, no required account, no hidden fees</li>
-                            <li><strong>Private by design</strong> — Everything runs in your browser; data never leaves your device</li>
-                            <li><strong>Instant</strong> — Dedicated lightweight pages with parallel asset loading</li>
-                            <li><strong>All-in-one</strong> — Encoding, formatting, QR, escape, and utility tools in one hub</li>
-                            <li><strong>No install</strong> — Works in any modern browser</li>
-                            <li><strong>Responsive</strong> — Smooth on desktop, tablet, and mobile</li>
-                        </ul>
-                    </div>
-
+<div id="qr-scan-list" class="card" hidden>
+    <h3 class="card-title">Your QR history</h3>
+    <div id="scan-table-wrap"></div>
+    <div id="scan-pagination" class="pagination"></div>
+</div>
+                    <nav class="related-tools" aria-label="More QR Code tools">
+                        <span>More in <a href="/qr/">QR Code</a>:</span>
+                        <a class="related-pill" href="/qr/files/"><span aria-hidden="true">📁</span> QR Files</a>
+                    </nav>
                     <footer class="site-footer">
                         <h2 class="home-group-title">More from Digital Solutions Support</h2>
                         <ul class="product-links">
@@ -419,6 +315,8 @@
     <script defer src="/js/analytics.js"></script>
     <script defer src="/js/auth.js"></script>
     <script defer src="/js/ui.js"></script>
+    <script defer src="/js/qrcode.min.js"></script>
+    <script defer src="/features/qr-generator/script.js"></script>
     <script defer src="/js/app.js"></script>
 </body>
 </html>

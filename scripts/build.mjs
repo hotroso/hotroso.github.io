@@ -2,9 +2,9 @@
 /**
  * Static Multi-Page Generator for hotroso.github.io (zero dependencies).
  * Reads features.json + features/* fragments and generates:
- *   - /index.html (Home + legacy #hash redirect)
+ *   - /index.html (Default Home = QR Generator + ecosystem footer)
  *   - /<group>/index.html (5 category landing pages)
- *   - /<group>/<tool>/index.html (16 standalone SEO-ready tool pages)
+ *   - /<group>/<tool>/index.html (15 dedicated tool pages)
  *   - /sitemap.xml
  */
 import fs from 'node:fs';
@@ -41,30 +41,8 @@ const THEME_INIT_SCRIPT = `<script>
         } catch (e) { document.documentElement.dataset.theme = 'light'; }
     </script>`;
 
-function buildLegacyHashRedirectScript() {
-    const map = {};
-    for (const f of features) {
-        map[f.id] = f.path;
-        for (const a of f.aliases || []) map[a] = f.path;
-    }
-    return `<script>
-        (function () {
-            var h = (location.hash || '').slice(1);
-            if (!h) return;
-            var map = ${JSON.stringify(map)};
-            var target = map[decodeURIComponent(h)];
-            if (target) location.replace(target);
-        })();
-    </script>`;
-}
-
 function renderSidebar(activeId) {
-    const isHome = activeId === 'home';
-    let html = `                <a class="menu-item${isHome ? ' active' : ''}" href="/" data-feature="home" data-search="home"${isHome ? ' aria-current="page"' : ''}>
-                    <span class="menu-icon" aria-hidden="true">🏠</span>
-                    <span class="menu-label">Home</span>
-                </a>
-                <div class="menu-group" data-group="recent" hidden>
+    let html = `                <div class="menu-group" data-group="recent" hidden>
                     <div class="menu-group-title">Recent</div>
                     <div class="menu-group-items"></div>
                 </div>`;
@@ -232,108 +210,7 @@ function writeOut(relPath, content) {
 
 const generatedFiles = [];
 
-// ── 1. Home page (/index.html) ───────────────────────────────────────────────
-{
-    const homeGroupsHtml = groups.map(g => {
-        const items = features.filter(f => f.group === g.id);
-        if (!items.length) return '';
-        const cards = items.map(f => `                            <a class="feature-card" href="${esc(f.path)}">
-                                <span class="icon" aria-hidden="true">${f.icon}</span>
-                                <h3>${esc(f.name)}</h3>
-                                <p>${esc(f.desc)}</p>
-                            </a>`).join('\n');
-        return `                        <section class="home-group">
-                            <h2 class="home-group-title"><a href="${esc(g.path)}">${esc(g.name)}</a></h2>
-                            <div class="features-grid">
-${cards}
-                            </div>
-                        </section>`;
-    }).join('\n');
-
-    const homeMain = `                <section class="welcome-section">
-                    <div class="hero">
-                        <h1>Free Online Developer Tools</h1>
-                        <p class="lead">${features.length} fast, private, browser-based utilities for everyday coding — QR codes, encoding, formatting, escape tools, and more. Zero install, zero server uploads.</p>
-                    </div>
-
-                    <div class="home-groups">
-${homeGroupsHtml}
-                    </div>
-
-                    <div class="seo-content">
-                        <h2>Why DevTools?</h2>
-                        <ul class="benefits">
-                            <li><strong>100% Free</strong> — No limits, no required account, no hidden fees</li>
-                            <li><strong>Private by design</strong> — Everything runs in your browser; data never leaves your device</li>
-                            <li><strong>Instant</strong> — Dedicated lightweight pages with parallel asset loading</li>
-                            <li><strong>All-in-one</strong> — Encoding, formatting, QR, escape, and utility tools in one hub</li>
-                            <li><strong>No install</strong> — Works in any modern browser</li>
-                            <li><strong>Responsive</strong> — Smooth on desktop, tablet, and mobile</li>
-                        </ul>
-                    </div>
-
-${renderSiteFooter()}
-                </section>`;
-
-    const homeHtml = renderShell({
-        title: 'DevTools – Free Online Developer Tools',
-        description: 'Free online developer tools: QR code generator, Base64, URL encode/decode, JSON formatter, JS/CSS minify & beautify, escape tools, text formatter, and random generators. Fast, private, no install.',
-        keywords: 'qr code generator, base64 encode decode, url encode, json formatter, js minify, css minify, escape html, escape java, random password, uuid generator, developer tools, online tools free',
-        canonicalPath: '/',
-        activeId: 'home',
-        headerTag: 'h2',
-        headerTitle: 'Home',
-        extraHead: `\n    ${buildLegacyHashRedirectScript()}`,
-        jsonLd: [
-            {
-                '@context': 'https://schema.org',
-                '@type': 'WebApplication',
-                name: 'DevTools – Free Online Developer Tools',
-                description: 'Free online developer tools: QR code generator, Base64, URL encode/decode, JSON formatter, JS/CSS minify & beautify, escape tools, text formatter, random generators.',
-                url: ORIGIN,
-                applicationCategory: 'UtilitiesApplication',
-                operatingSystem: 'Any',
-                offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-                featureList: features.map(f => `${f.name} – ${f.desc}`),
-                author: { '@type': 'Organization', name: 'Digital Solutions Support', url: `${ORIGIN}/` },
-                publisher: { '@type': 'Organization', name: 'Digital Solutions Support', url: `${ORIGIN}/` },
-                copyrightHolder: { '@type': 'Organization', name: 'Digital Solutions Support', url: `${ORIGIN}/` },
-                copyrightYear: 2026
-            },
-            {
-                '@context': 'https://schema.org',
-                '@type': 'FAQPage',
-                mainEntity: [
-                    {
-                        '@type': 'Question',
-                        name: 'Is DevTools free?',
-                        acceptedAnswer: { '@type': 'Answer', text: 'Yes. DevTools is 100% free. No usage limits, no required sign-up, and no hidden fees.' }
-                    },
-                    {
-                        '@type': 'Question',
-                        name: 'Is my data uploaded to a server?',
-                        acceptedAnswer: { '@type': 'Answer', text: 'No. All tools process data entirely in your browser (client-side). Your content is never uploaded to our servers.' }
-                    },
-                    {
-                        '@type': 'Question',
-                        name: 'Does it work on mobile?',
-                        acceptedAnswer: { '@type': 'Answer', text: 'Yes. DevTools is fully responsive and works smoothly on desktop, tablet, and mobile.' }
-                    },
-                    {
-                        '@type': 'Question',
-                        name: 'Can I generate QR codes?',
-                        acceptedAnswer: { '@type': 'Answer', text: 'Yes. Use the QR Code Generator to create free QR codes and QR Files to receive files by scanning QR sequences with your camera.' }
-                    }
-                ]
-            }
-        ],
-        mainHtml: homeMain
-    });
-
-    generatedFiles.push(writeOut('index.html', homeHtml));
-}
-
-// ── 2. Category landing pages (/<group>/index.html) ──────────────────────────
+// ── 1. Category landing pages (/<group>/index.html) ──────────────────────────
 for (const g of groups) {
     const items = features.filter(f => f.group === g.id);
     if (!items.length) continue;
@@ -396,11 +273,22 @@ ${renderSiteFooter()}
     generatedFiles.push(writeOut(relOut, groupHtml));
 }
 
-// ── 3. Individual tool pages (/<group>/<tool>/index.html) ────────────────────
+// ── 2. Tool pages (including /index.html as default QR Generator) ────────────
 for (const f of features) {
+    const isHome = f.path === '/';
     const group = groups.find(g => g.id === f.group);
     const siblings = features.filter(x => x.group === f.group && x.id !== f.id);
     const fragmentHtml = fs.readFileSync(path.join(ROOT, f.html), 'utf8').trim();
+
+    const breadcrumbHtml = isHome
+        ? ''
+        : `                    <nav class="breadcrumbs" aria-label="Breadcrumb">
+                        <a href="/">Home</a>
+                        <span class="sep" aria-hidden="true">/</span>
+                        <a href="${esc(group.path)}">${esc(group.name)}</a>
+                        <span class="sep" aria-hidden="true">/</span>
+                        <span aria-current="page">${esc(f.name)}</span>
+                    </nav>\n`;
 
     const relatedHtml = siblings.length
         ? `\n                    <nav class="related-tools" aria-label="More ${esc(group.name)} tools">
@@ -409,16 +297,11 @@ ${siblings.map(s => `                        <a class="related-pill" href="${esc
                     </nav>`
         : '';
 
+    const footerHtml = isHome ? `\n${renderSiteFooter()}` : '';
+
     const toolMain = `                <section class="feature-section" id="tool-root" data-tool="${esc(f.id)}">
-                    <nav class="breadcrumbs" aria-label="Breadcrumb">
-                        <a href="/">Home</a>
-                        <span class="sep" aria-hidden="true">/</span>
-                        <a href="${esc(group.path)}">${esc(group.name)}</a>
-                        <span class="sep" aria-hidden="true">/</span>
-                        <span aria-current="page">${esc(f.name)}</span>
-                    </nav>
-                    <p class="tool-desc">${esc(f.desc)}</p>
-${fragmentHtml}${relatedHtml}
+${breadcrumbHtml}                    <p class="tool-desc">${esc(f.desc)}</p>
+${fragmentHtml}${relatedHtml}${footerHtml}
                 </section>`;
 
     const extraHead = f.css
@@ -428,17 +311,46 @@ ${fragmentHtml}${relatedHtml}
     const extraScripts = [...(f.libs || [])];
     if (f.js) extraScripts.push(f.js);
 
-    const toolHtml = renderShell({
-        title: `${f.title} – DevTools`,
-        description: f.desc,
-        keywords: f.keywords,
-        canonicalPath: f.path,
-        activeId: f.id,
-        headerTag: 'h1',
-        headerTitle: f.name,
-        bodyAttrs: ` data-tool="${esc(f.id)}" data-tool-name="${esc(f.name)}"`,
-        extraHead,
-        jsonLd: [
+    const jsonLd = isHome
+        ? [
+            {
+                '@context': 'https://schema.org',
+                '@type': 'WebApplication',
+                name: 'DevTools – Free Online QR Code Generator & Developer Tools',
+                description: f.desc,
+                url: ORIGIN,
+                applicationCategory: 'UtilitiesApplication',
+                operatingSystem: 'Any',
+                offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+                featureList: features.map(item => `${item.name} – ${item.desc}`),
+                author: { '@type': 'Organization', name: 'Digital Solutions Support', url: `${ORIGIN}/` },
+                publisher: { '@type': 'Organization', name: 'Digital Solutions Support', url: `${ORIGIN}/` },
+                copyrightHolder: { '@type': 'Organization', name: 'Digital Solutions Support', url: `${ORIGIN}/` },
+                copyrightYear: 2026
+            },
+            {
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                    {
+                        '@type': 'Question',
+                        name: 'Is DevTools free?',
+                        acceptedAnswer: { '@type': 'Answer', text: 'Yes. DevTools is 100% free. No usage limits, no required sign-up, and no hidden fees.' }
+                    },
+                    {
+                        '@type': 'Question',
+                        name: 'Is my data uploaded to a server?',
+                        acceptedAnswer: { '@type': 'Answer', text: 'No. All tools process data entirely in your browser (client-side). Your content is never uploaded to our servers.' }
+                    },
+                    {
+                        '@type': 'Question',
+                        name: 'Can I generate QR codes?',
+                        acceptedAnswer: { '@type': 'Answer', text: 'Yes. Create unlimited free QR codes right on the home page and download as PNG, or use QR Files to receive files via camera.' }
+                    }
+                ]
+            }
+        ]
+        : [
             {
                 '@context': 'https://schema.org',
                 '@type': 'WebApplication',
@@ -459,23 +371,41 @@ ${fragmentHtml}${relatedHtml}
                     { '@type': 'ListItem', position: 3, name: f.name, item: ORIGIN + f.path }
                 ]
             }
-        ],
+        ];
+
+    const toolHtml = renderShell({
+        title: `${f.title} – DevTools`,
+        description: f.desc,
+        keywords: f.keywords,
+        canonicalPath: f.path,
+        activeId: f.id,
+        headerTag: 'h1',
+        headerTitle: f.name,
+        bodyAttrs: ` data-tool="${esc(f.id)}" data-tool-name="${esc(f.name)}"`,
+        extraHead,
+        jsonLd,
         mainHtml: toolMain,
         extraScripts
     });
 
-    const relOut = path.join(f.path.replace(/^\/|\/$/g, ''), 'index.html');
+    const relOut = isHome ? 'index.html' : path.join(f.path.replace(/^\/|\/$/g, ''), 'index.html');
     generatedFiles.push(writeOut(relOut, toolHtml));
 }
 
-// ── 4. Sitemap (/sitemap.xml) ────────────────────────────────────────────────
+// ── 3. Sitemap (/sitemap.xml) ────────────────────────────────────────────────
 {
-    const urls = [
-        { loc: `${ORIGIN}/`, priority: '1.0' },
-        ...groups.map(g => ({ loc: ORIGIN + g.path, priority: '0.8' })),
-        ...features.map(f => ({ loc: ORIGIN + f.path, priority: '0.9' })),
-        { loc: `${ORIGIN}/terms.html`, priority: '0.3' }
-    ];
+    const seen = new Set();
+    const urls = [];
+    const addUrl = (loc, priority) => {
+        if (seen.has(loc)) return;
+        seen.add(loc);
+        urls.push({ loc, priority });
+    };
+
+    addUrl(`${ORIGIN}/`, '1.0');
+    for (const g of groups) addUrl(ORIGIN + g.path, '0.8');
+    for (const f of features) addUrl(ORIGIN + f.path, f.path === '/' ? '1.0' : '0.9');
+    addUrl(`${ORIGIN}/terms.html`, '0.3');
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
