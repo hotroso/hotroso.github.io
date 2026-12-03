@@ -23,6 +23,62 @@
         });
     }
 
+    // ── Kéo giãn độ rộng sidebar và lưu lại vào localStorage ─────────────
+    const resizer = document.getElementById('sidebar-resizer');
+    const sidebarEl = document.getElementById('sidebar');
+    if (resizer && sidebarEl) {
+        const SIDEBAR_KEY = 'sidebar_width';
+        const DEFAULT_W = 240;
+        const MIN_W = 180;
+        const MAX_W = 480;
+
+        const clampWidth = (w) => {
+            const maxAllowed = Math.max(MIN_W, Math.min(MAX_W, window.innerWidth - 320));
+            return Math.round(Math.min(maxAllowed, Math.max(MIN_W, w)));
+        };
+
+        const applySidebarWidth = (w, persist = false) => {
+            const clamped = clampWidth(w);
+            document.documentElement.style.setProperty('--sidebar-w', clamped + 'px');
+            if (persist) {
+                try { localStorage.setItem(SIDEBAR_KEY, String(clamped)); } catch { /* ignore */ }
+            }
+            return clamped;
+        };
+
+        let dragging = false;
+        let lastWidth = DEFAULT_W;
+
+        resizer.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0 || window.innerWidth <= 768) return;
+            e.preventDefault();
+            dragging = true;
+            lastWidth = sidebarEl.getBoundingClientRect().width;
+            document.body.classList.add('sidebar-resizing');
+            resizer.setPointerCapture?.(e.pointerId);
+        });
+
+        resizer.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            lastWidth = applySidebarWidth(e.clientX, false);
+        });
+
+        const stopDrag = (e) => {
+            if (!dragging) return;
+            dragging = false;
+            document.body.classList.remove('sidebar-resizing');
+            resizer.releasePointerCapture?.(e.pointerId);
+            applySidebarWidth(lastWidth, true);
+        };
+
+        resizer.addEventListener('pointerup', stopDrag);
+        resizer.addEventListener('pointercancel', stopDrag);
+
+        resizer.addEventListener('dblclick', () => {
+            applySidebarWidth(DEFAULT_W, true);
+        });
+    }
+
     // ── Tìm kiếm nhanh trong sidebar ─────────────────────────────────────
     const filterMenu = () => {
         if (!sidebarMenu || !searchInput) return;

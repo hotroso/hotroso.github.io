@@ -32,6 +32,7 @@
     --sidebar-accent: #2563eb;
     --sidebar-border: #e2e8f0;
     --sidebar-input-bg: #f8fafc;
+    --sidebar-w: 240px;
 
     --radius: 12px;
     --radius-sm: 8px;
@@ -207,13 +208,48 @@ select:focus-visible {
 
 /* ── Sidebar ───────────────────────────────────────────────────────────── */
 .sidebar {
-    width: 240px;
+    position: relative;
+    width: var(--sidebar-w, 240px);
+    min-width: 180px;
+    max-width: 480px;
     flex-shrink: 0;
     background: var(--sidebar-bg);
     color: var(--sidebar-text);
     display: flex;
     flex-direction: column;
     border-right: 1px solid var(--sidebar-border);
+}
+
+.sidebar-resizer {
+    position: absolute;
+    top: 0;
+    right: -4px;
+    width: 8px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 20;
+    touch-action: none;
+}
+
+.sidebar-resizer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 3px;
+    width: 2px;
+    background: transparent;
+    transition: background 0.15s;
+}
+
+.sidebar-resizer:hover::after,
+body.sidebar-resizing .sidebar-resizer::after {
+    background: var(--primary);
+}
+
+body.sidebar-resizing {
+    cursor: col-resize;
+    user-select: none;
 }
 
 .sidebar-header {
@@ -701,8 +737,7 @@ select:focus-visible {
 
 /* ── Khung công cụ ─────────────────────────────────────────────────────── */
 .feature-section {
-    max-width: 1000px;
-    margin: 0 auto;
+    width: 100%;
 }
 
 .tool-desc {
@@ -994,6 +1029,9 @@ textarea[aria-invalid="true"] { border-color: var(--danger); }
 @media (max-width: 768px) {
     .sidebar {
         position: fixed;
+        width: 260px;
+        min-width: 0;
+        max-width: 85vw;
         left: -260px;
         top: 0;
         height: 100vh;
@@ -1001,6 +1039,8 @@ textarea[aria-invalid="true"] { border-color: var(--danger); }
         z-index: 1000;
         transition: left 0.25s ease;
     }
+
+    .sidebar-resizer { display: none; }
 
     .sidebar.active { left: 0; }
     .sidebar-overlay.active { display: block; }

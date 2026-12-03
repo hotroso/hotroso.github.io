@@ -120,6 +120,8 @@
         try {
             var t = localStorage.getItem('theme');
             document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+            var sw = parseInt(localStorage.getItem('sidebar_width'), 10);
+            if (sw >= 180 && sw <= 480) document.documentElement.style.setProperty('--sidebar-w', sw + 'px');
         } catch (e) { document.documentElement.dataset.theme = 'light'; }
     </script>
 
@@ -239,6 +241,7 @@
             </nav>
             <div class="auth-widget" id="auth-widget"></div>
             <p class="sidebar-credit">© 2026 Digital Solutions Support<br>All rights reserved.</p>
+            <div class="sidebar-resizer" id="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" title="Drag to resize · Double-click to reset"></div>
         </aside>
 
         <main class="main-content">
