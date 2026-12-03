@@ -36,8 +36,7 @@ const assetUrl = (src) => (/^https?:\/\//i.test(src) ? src : '/' + src.replace(/
 const THEME_INIT_SCRIPT = `<script>
         try {
             var t = localStorage.getItem('theme');
-            if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            document.documentElement.dataset.theme = t;
+            document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
         } catch (e) { document.documentElement.dataset.theme = 'light'; }
     </script>`;
 
@@ -136,7 +135,7 @@ ${ldScripts}
     <meta name="color-scheme" content="light dark">
     ${THEME_INIT_SCRIPT}
 
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#ffffff">
     <meta name="msapplication-TileColor" content="#3b82f6">
 
     <link rel="stylesheet" href="/css/style.css">${extraHead}

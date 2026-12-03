@@ -169,9 +169,8 @@
         return { run, setError };
     }
 
-    // ── Giao diện sáng / tối ─────────────────────────────────────────────
+    // ── Giao diện sáng / tối (mặc định sáng) ────────────────────────────
     const THEME_KEY = 'theme';
-    const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
     function applyTheme(theme) {
         document.documentElement.dataset.theme = theme;
@@ -189,15 +188,6 @@
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem(THEME_KEY, next); } catch { /* bỏ qua */ }
         applyTheme(next);
-    }
-
-    // Theo hệ điều hành nếu người dùng chưa tự chọn
-    if (darkQuery && darkQuery.addEventListener) {
-        darkQuery.addEventListener('change', (e) => {
-            let saved = null;
-            try { saved = localStorage.getItem(THEME_KEY); } catch { /* bỏ qua */ }
-            if (!saved) applyTheme(e.matches ? 'dark' : 'light');
-        });
     }
 
     function initThemeToggle() {
