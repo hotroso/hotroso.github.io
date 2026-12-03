@@ -53,7 +53,7 @@
         if (label) {
             gtag('event', 'tool_action', {
                 action_label: label,
-                tool: location.hash.slice(1) || 'home'
+                tool: document.body.dataset.tool || location.pathname.replace(/^\/|\/$/g, '') || 'home'
             });
         }
     });

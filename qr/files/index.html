@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>Receive Files via QR Codes with Camera – QR Files – DevTools</title>
+    <meta name="description" content="Scan a sequence of QR codes with your camera to reconstruct and download files.">
+    <meta name="keywords" content="qr scanner camera file transfer receive">
+    <meta name="author" content="Digital Solutions Support">
+    <meta name="copyright" content="© 2026 Digital Solutions Support (hotroso.github.io). All rights reserved.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://hotroso.github.io/qr/files/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hotroso.github.io/qr/files/">
+    <meta property="og:title" content="Receive Files via QR Codes with Camera – QR Files – DevTools">
+    <meta property="og:description" content="Scan a sequence of QR codes with your camera to reconstruct and download files.">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://hotroso.github.io/qr/files/">
+    <meta name="twitter:title" content="Receive Files via QR Codes with Camera – QR Files – DevTools">
+    <meta name="twitter:description" content="Scan a sequence of QR codes with your camera to reconstruct and download files.">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Receive Files via QR Codes with Camera – QR Files",
+      "description": "Scan a sequence of QR codes with your camera to reconstruct and download files.",
+      "url": "https://hotroso.github.io/qr/files/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "DevTools",
+        "url": "https://hotroso.github.io/"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hotroso.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "QR Code",
+          "item": "https://hotroso.github.io/qr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "QR Files",
+          "item": "https://hotroso.github.io/qr/files/"
+        }
+      ]
+    }
+    </script>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <meta name="color-scheme" content="light dark">
+    <script>
+        try {
+            var t = localStorage.getItem('theme');
+            if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.dataset.theme = t;
+        } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    </script>
+
+    <meta name="theme-color" content="#0f172a">
+    <meta name="msapplication-TileColor" content="#3b82f6">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/features/qr-files/style.css">
+</head>
+<body data-tool="qr-files" data-tool-name="QR Files">
+    <div class="container">
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a class="brand" href="/">DevTools</a>
+                <p class="tagline">Free developer utilities</p>
+            </div>
+            <div class="sidebar-search">
+                <input type="search" id="sidebar-search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+            </div>
+            <nav class="sidebar-menu" id="sidebar-menu" aria-label="Tools">
+                <a class="menu-item" href="/" data-feature="home" data-search="home">
+                    <span class="menu-icon" aria-hidden="true">🏠</span>
+                    <span class="menu-label">Home</span>
+                </a>
+                <div class="menu-group" data-group="recent" hidden>
+                    <div class="menu-group-title">Recent</div>
+                    <div class="menu-group-items"></div>
+                </div>
+                <div class="menu-group" data-group="qr">
+                    <div class="menu-group-title"><a href="/qr/">QR Code</a></div>
+                    <div class="menu-group-items">
+                        <a class="menu-item" href="/qr/generator/" data-feature="qr-generator" data-search="qr generator qr-generator qr code generator create free online">
+                            <span class="menu-icon" aria-hidden="true">📱</span>
+                            <span class="menu-label">QR Generator</span>
+                        </a>
+                        <a class="menu-item active" href="/qr/files/" data-feature="qr-files" data-search="qr files qr-files qr scanner camera file transfer receive" aria-current="page">
+                            <span class="menu-icon" aria-hidden="true">📁</span>
+                            <span class="menu-label">QR Files</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="menu-group" data-group="encode">
+                    <div class="menu-group-title"><a href="/encode/">Encoding</a></div>
+                    <div class="menu-group-items">
+                        <a class="menu-item" href="/encode/base64/" data-feature="base64" data-search="base64 encode/decode base64 base64 encode decode utf-8">
+                            <span class="menu-icon" aria-hidden="true">🔐</span>
+                            <span class="menu-label">Base64 Encode/Decode</span>
+                        </a>
+                        <a class="menu-item" href="/encode/url/" data-feature="url" data-search="url encode/decode url url encode decode percent encoding query string">
+                            <span class="menu-icon" aria-hidden="true">🔗</span>
+                            <span class="menu-label">URL Encode/Decode</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="menu-group" data-group="escape">
+                    <div class="menu-group-title"><a href="/escape/">Escape</a></div>
+                    <div class="menu-group-items">
+                        <a class="menu-item" href="/escape/java/" data-feature="escape-java" data-search="escape java escape-java escape unescape java javascript string">
+                            <span class="menu-icon" aria-hidden="true">☕</span>
+                            <span class="menu-label">Escape Java</span>
+                        </a>
+                        <a class="menu-item" href="/escape/html/" data-feature="escape-html" data-search="escape html escape-html escape unescape html entity">
+                            <span class="menu-icon" aria-hidden="true">🌐</span>
+                            <span class="menu-label">Escape HTML</span>
+                        </a>
+                        <a class="menu-item" href="/escape/xml/" data-feature="escape-xml" data-search="escape xml escape-xml escape unescape xml">
+                            <span class="menu-icon" aria-hidden="true">📄</span>
+                            <span class="menu-label">Escape XML</span>
+                        </a>
+                        <a class="menu-item" href="/escape/sql/" data-feature="escape-sql" data-search="escape sql escape-sql escape unescape sql quote">
+                            <span class="menu-icon" aria-hidden="true">🗄️</span>
+                            <span class="menu-label">Escape SQL</span>
+                        </a>
+                        <a class="menu-item" href="/escape/csv/" data-feature="escape-csv" data-search="escape csv escape-csv escape unescape csv">
+                            <span class="menu-icon" aria-hidden="true">📊</span>
+                            <span class="menu-label">Escape CSV</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="menu-group" data-group="format">
+                    <div class="menu-group-title"><a href="/format/">Format &amp; Minify</a></div>
+                    <div class="menu-group-items">
+                        <a class="menu-item" href="/format/json/" data-feature="json-formatter" data-search="json formatter json-formatter json formatter format minify validate escape">
+                            <span class="menu-icon" aria-hidden="true">📋</span>
+                            <span class="menu-label">JSON Formatter</span>
+                        </a>
+                        <a class="menu-item" href="/format/js-minify/" data-feature="js-minify" data-search="js minify js-minify javascript js minify compress terser">
+                            <span class="menu-icon" aria-hidden="true">📦</span>
+                            <span class="menu-label">JS Minify</span>
+                        </a>
+                        <a class="menu-item" href="/format/js-beautify/" data-feature="js-beautify" data-search="js beautify js-beautify javascript js beautify format prettify">
+                            <span class="menu-icon" aria-hidden="true">✨</span>
+                            <span class="menu-label">JS Beautify</span>
+                        </a>
+                        <a class="menu-item" href="/format/css-minify/" data-feature="css-minify" data-search="css minify css-minify css minify compress csso">
+                            <span class="menu-icon" aria-hidden="true">🎨</span>
+                            <span class="menu-label">CSS Minify</span>
+                        </a>
+                        <a class="menu-item" href="/format/css-beautify/" data-feature="css-beautify" data-search="css beautify css-beautify css beautify format prettify">
+                            <span class="menu-icon" aria-hidden="true">💅</span>
+                            <span class="menu-label">CSS Beautify</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="menu-group" data-group="utility">
+                    <div class="menu-group-title"><a href="/utilities/">Utilities</a></div>
+                    <div class="menu-group-items">
+                        <a class="menu-item" href="/utilities/text-formatter/" data-feature="text-formatter" data-search="text formatter text-formatter text formatter capitalize swap case wrap">
+                            <span class="menu-icon" aria-hidden="true">✏️</span>
+                            <span class="menu-label">Text Formatter</span>
+                        </a>
+                        <a class="menu-item" href="/utilities/random-generator/" data-feature="random-generator" data-search="random generator random-generator random password uuid hex alphanumeric generator">
+                            <span class="menu-icon" aria-hidden="true">🎲</span>
+                            <span class="menu-label">Random Generator</span>
+                        </a>
+                    </div>
+                </div>
+                <p class="menu-empty" hidden>No matching tools found</p>
+            </nav>
+            <div class="auth-widget" id="auth-widget"></div>
+            <p class="sidebar-credit">© 2026 Digital Solutions Support<br>All rights reserved.</p>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <button class="menu-toggle" id="menu-toggle" type="button" onclick="toggleSidebar()" aria-label="Open tools menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <h1 id="page-title">QR Files</h1>
+                <div class="header-actions">
+                    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
+                </div>
+            </header>
+
+            <div class="content" id="content">
+                <section class="feature-section" id="tool-root" data-tool="qr-files">
+                    <nav class="breadcrumbs" aria-label="Breadcrumb">
+                        <a href="/">Home</a>
+                        <span class="sep" aria-hidden="true">/</span>
+                        <a href="/qr/">QR Code</a>
+                        <span class="sep" aria-hidden="true">/</span>
+                        <span aria-current="page">QR Files</span>
+                    </nav>
+                    <p class="tool-desc">Scan a sequence of QR codes with your camera to reconstruct and download files.</p>
+<div class="card tool qr-files-container">
+    <div class="tool-actions qr-files-header">
+        <button type="button" id="qr-files-switch" class="btn btn-outline">🔄 Switch camera</button>
+        <a id="qr-files-download" class="btn hidden" download="received_file.bin">📥 Download file</a>
+    </div>
+
+    <div class="qr-scanner-container">
+        <div id="qr-files-reader"></div>
+    </div>
+
+    <div id="qr-files-status" role="status" aria-live="polite">⏳ Starting camera…</div>
+
+    <div class="qr-stats">
+        <div class="qr-stat-item">
+            <div class="qr-stat-value" id="qr-files-received">0</div>
+            <div class="qr-stat-label">Received</div>
+        </div>
+        <div class="qr-stat-item">
+            <div class="qr-stat-value" id="qr-files-total">?</div>
+            <div class="qr-stat-label">Total</div>
+        </div>
+        <div class="qr-stat-item">
+            <div class="qr-stat-value" id="qr-files-progress">0%</div>
+            <div class="qr-stat-label">Progress</div>
+        </div>
+    </div>
+
+    <div class="qr-progress-bar" role="progressbar" aria-label="File receive progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="qr-progress-fill" id="qr-files-fill"></div>
+    </div>
+
+    <div id="qr-files-missing" class="hidden">
+        <div class="qr-missing-title">📋 Missing blocks:</div>
+        <div id="qr-files-missing-list"></div>
+    </div>
+
+    <div id="qr-files-log" aria-label="Scan log"></div>
+</div>
+
+<div id="qr-files-list" class="card" hidden>
+    <h3 class="card-title">📂 Received files</h3>
+    <div id="qr-files-list-wrap"></div>
+    <div id="qr-files-list-pg" class="pagination"></div>
+</div>
+                    <nav class="related-tools" aria-label="More QR Code tools">
+                        <span>More in <a href="/qr/">QR Code</a>:</span>
+                        <a class="related-pill" href="/qr/generator/"><span aria-hidden="true">📱</span> QR Generator</a>
+                    </nav>
+                </section>
+            </div>
+        </main>
+    </div>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PFMDPDWD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script defer src="/js/analytics.js"></script>
+    <script defer src="/js/auth.js"></script>
+    <script defer src="/js/ui.js"></script>
+    <script defer src="/js/html5-qrcode.min.js"></script>
+    <script defer src="/js/pako.min.js"></script>
+    <script defer src="/js/jszip.min.js"></script>
+    <script defer src="/features/qr-files/script.js"></script>
+    <script defer src="/js/app.js"></script>
+</body>
+</html>

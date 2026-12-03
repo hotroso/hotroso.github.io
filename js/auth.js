@@ -149,7 +149,7 @@ const Auth = (() => {
                     <div class="auth-terms">
                         <label>
                             <input type="checkbox" id="reg-agree">
-                            <span>I have read and agree to the <a href="terms.html" target="_blank">Terms of Use</a>. Activity data (IP, user agent, QR content, etc.) may be stored for statistics.</span>
+                            <span>I have read and agree to the <a href="/terms.html" target="_blank">Terms of Use</a>. Activity data (IP, user agent, QR content, etc.) may be stored for statistics.</span>
                         </label>
                     </div>
                     <div id="reg-error" class="auth-error"></div>
