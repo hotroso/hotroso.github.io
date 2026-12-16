@@ -8,6 +8,14 @@
       "desc": "Generate high-quality PNG QR codes and receive files by scanning QR code sequences with your camera — free, private, client-side."
     },
     {
+      "id": "pdf",
+      "name": "PDF",
+      "path": "/pdf-tools/",
+      "external": true,
+      "title": "Free Online PDF Tools – Merge, Split, Cut & Remove Pages",
+      "desc": "Merge, split, cut, remove, rotate, and reorder PDF pages directly in your browser with zero server uploads."
+    },
+    {
       "id": "encode",
       "name": "Encoding",
       "path": "/encode/",
@@ -64,6 +72,17 @@
       "css": "features/qr-files/style.css",
       "js": "features/qr-files/script.js",
       "libs": ["js/html5-qrcode.min.js", "js/pako.min.js", "js/jszip.min.js"]
+    },
+    {
+      "id": "pdf-tools",
+      "group": "pdf",
+      "path": "/pdf-tools/",
+      "external": true,
+      "name": "PDF Tools",
+      "icon": "📑",
+      "title": "Free Online PDF Tools – Merge, Split, Cut & Remove PDF Pages",
+      "desc": "Merge, split, cut, remove, rotate, and reorder PDF pages directly in your browser — 100% private, zero server uploads.",
+      "keywords": "pdf tools merge split cut remove delete rotate reorder pages iphone safari"
     },
     {
       "id": "base64",

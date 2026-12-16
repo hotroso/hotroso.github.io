@@ -217,6 +217,7 @@ const generatedFiles = [];
 
 // ── 1. Category landing pages (/<group>/index.html) ──────────────────────────
 for (const g of groups) {
+    if (g.external) continue;
     const items = features.filter(f => f.group === g.id);
     if (!items.length) continue;
 
@@ -280,6 +281,7 @@ ${renderSiteFooter()}
 
 // ── 2. Tool pages (including /index.html as default QR Generator) ────────────
 for (const f of features) {
+    if (f.external) continue;
     const isHome = f.path === '/';
     const group = groups.find(g => g.id === f.group);
     const siblings = features.filter(x => x.group === f.group && x.id !== f.id);
