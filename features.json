@@ -80,9 +80,9 @@
       "external": true,
       "name": "PDF Tools",
       "icon": "📑",
-      "title": "Free Online PDF Tools – Merge, Split, Cut & Remove PDF Pages",
-      "desc": "Merge, split, cut, remove, rotate, and reorder PDF pages directly in your browser — 100% private, zero server uploads.",
-      "keywords": "pdf tools merge split cut remove delete rotate reorder pages iphone safari"
+      "title": "Free Online PDF Tools – Merge, Split, Images to PDF, Watermark & Compress",
+      "desc": "Merge, split, cut, remove pages, convert Images ↔ PDF, add watermarks, page numbers, edit metadata, and compress PDFs directly in your browser — 100% private, zero uploads.",
+      "keywords": "pdf tools merge split cut remove delete rotate reorder images to pdf jpg to pdf pdf to png watermark page numbers compress metadata iphone safari"
     },
     {
       "id": "base64",
